@@ -17,6 +17,10 @@
     <ShellContent Route="pairing" Shell.NavBarIsVisible="False"
                   ContentTemplate="{DataTemplate views:PairingPage}" />
 
+    <!-- Kurulum: düğün tarihi, bütçe, hazır listeden seçim (düğün tarihi boşsa gösterilir) -->
+    <ShellContent Route="setup" Shell.NavBarIsVisible="False"
+                  ContentTemplate="{DataTemplate views:SetupPage}" />
+
     <!-- Giriş ve eşleşmeden sonraki ana uygulama: alt menü -->
     <TabBar Route="main">
         <ShellContent Title="{x:Static s:Strings.TabHome}" Route="home"

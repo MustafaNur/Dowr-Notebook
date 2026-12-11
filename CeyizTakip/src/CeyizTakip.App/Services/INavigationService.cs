@@ -5,8 +5,9 @@ public interface INavigationService
 {
     Task GoToLoginAsync();
     Task GoToPairingAsync();
+    Task GoToSetupAsync();
     Task GoToMainAsync();
 
-    /// <summary>Oturum ve çeyiz durumuna göre doğru ekrana gider.</summary>
+    /// <summary>Oturum ve çeyiz durumuna göre doğru ekrana gider (giriş → eşleşme → kurulum → ana sayfa).</summary>
     Task GoToStartAsync();
 }

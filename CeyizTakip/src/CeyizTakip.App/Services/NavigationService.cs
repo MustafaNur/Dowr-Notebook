@@ -4,6 +4,7 @@ public sealed class NavigationService(IAuthService auth, ICoupleService couples)
 {
     public Task GoToLoginAsync() => GoAsync($"//{Routes.Login}");
     public Task GoToPairingAsync() => GoAsync($"//{Routes.Pairing}");
+    public Task GoToSetupAsync() => GoAsync($"//{Routes.Setup}");
     public Task GoToMainAsync() => GoAsync($"//{Routes.Main}");
 
     public async Task GoToStartAsync()
@@ -17,6 +18,8 @@ public sealed class NavigationService(IAuthService auth, ICoupleService couples)
         var couple = await couples.GetMyCoupleAsync();
         if (couple is null)
             await GoToPairingAsync();
+        else if (couple.WeddingDate is null)   // kurulum henüz yapılmamış
+            await GoToSetupAsync();
         else
             await GoToMainAsync();
     }
@@ -31,5 +34,6 @@ public static class Routes
     public const string Startup = "startup";
     public const string Login = "login";
     public const string Pairing = "pairing";
+    public const string Setup = "setup";
     public const string Main = "main";
 }

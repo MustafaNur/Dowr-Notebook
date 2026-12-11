@@ -12,4 +12,11 @@ public interface ICoupleService
 
     /// <summary>Davet koduyla eşin çeyizine katılır.</summary>
     Task<Couple> JoinCoupleAsync(string inviteCode);
+
+    /// <summary>
+    /// Kurulumu tamamlar: düğün tarihi ve bütçeyi kaydeder, şablondan seçilen
+    /// kategori ve ürünleri ekler. Hepsi sunucuda tek işlemde yapılır.
+    /// </summary>
+    Task<Couple> CompleteSetupAsync(Guid coupleId, DateOnly weddingDate, decimal totalBudget,
+        IReadOnlyCollection<Category> categories, IReadOnlyCollection<Item> items);
 }

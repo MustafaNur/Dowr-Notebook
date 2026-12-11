@@ -45,6 +45,24 @@ public static class Strings
     public const string JoinCoupleButton = "Katıl";
     public const string InviteCodeInvalidFormat = "Davet kodu 6 harf/rakamdan oluşmalı.";
 
+    // Kurulum
+    public const string SetupTitle = "Çeyizinizi hazırlayalım";
+    public const string SetupIntro = "Düğün tarihinizi ve bütçenizi girin, hazır listeden almak istediklerinizi seçin. Hepsini daha sonra değiştirebilirsiniz.";
+    public const string WeddingDate = "Düğün tarihi";
+    public const string TotalBudget = "Toplam bütçe (₺)";
+    public const string TotalBudgetPlaceholder = "ör. 250.000";
+    public const string TemplateHeader = "Hazır çeyiz listesi";
+    public const string TemplateHint = "İşaretli ürünler alınacaklar listenize eklenir.";
+    public const string SelectAll = "Tümünü seç";
+    public const string SelectNone = "Hiçbirini seçme";
+    public const string SelectedCountFormat = "{0} ürün seçildi";
+    public const string FinishSetup = "Kaydet ve başla";
+    public const string BudgetInvalid = "Bütçeyi rakamla yazın (ör. 250.000 veya 1.250,50).";
+    public const string WeddingDateRequired = "Lütfen düğün tarihini seçin.";
+    public const string WeddingDateInPast = "Düğün tarihi bugünden önce olamaz.";
+    public const string CoupleNotFound = "Çeyiz bulunamadı. Lütfen tekrar giriş yapın.";
+    public const string PriorityHighBadge = "Öncelikli";
+
     // Ayarlar
     public const string InviteCodeLabel = "Davet kodu";
     public const string InviteCodeHint = "Eşiniz bu kodla çeyize katılabilir.";

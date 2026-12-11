@@ -20,14 +20,14 @@ public sealed partial class PairingViewModel(
     private Task CreateAsync() => RunAsync(async () =>
     {
         await couples.CreateCoupleAsync(CoupleName);
-        await navigation.GoToMainAsync();
+        await navigation.GoToStartAsync();   // yeni çeyiz → kurulum ekranı
     });
 
     [RelayCommand]
     private Task JoinAsync() => RunAsync(async () =>
     {
         await couples.JoinCoupleAsync(InviteCode);
-        await navigation.GoToMainAsync();
+        await navigation.GoToStartAsync();   // eşi kurulumu bitirdiyse ana sayfa, yoksa kurulum
     });
 
     [RelayCommand]

@@ -57,6 +57,8 @@ public static class MauiProgram
         services.AddTransient<LoginViewModel>();
         services.AddTransient<PairingPage>();
         services.AddTransient<PairingViewModel>();
+        services.AddTransient<SetupPage>();
+        services.AddTransient<SetupViewModel>();
 
         services.AddTransient<HomePage>();
         services.AddTransient<ListsPage>();
