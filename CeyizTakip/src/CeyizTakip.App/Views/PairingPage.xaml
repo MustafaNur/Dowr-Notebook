@@ -24,7 +24,7 @@
                     <Label Text="{x:Static s:Strings.JoinCoupleHeader}" Style="{StaticResource Header}" />
                     <Entry Placeholder="{x:Static s:Strings.InviteCode}" Text="{Binding InviteCode}"
                            MaxLength="6" Keyboard="Plain" IsSpellCheckEnabled="False" IsTextPredictionEnabled="False"
-                           FontSize="20" CharacterSpacing="4" HorizontalTextAlignment="Center" />
+                           FontSize="20" HorizontalTextAlignment="Center" />
                     <Button Text="{x:Static s:Strings.JoinCoupleButton}" Command="{Binding JoinCommand}"
                             IsEnabled="{Binding IsNotBusy}" />
                 </VerticalStackLayout>
