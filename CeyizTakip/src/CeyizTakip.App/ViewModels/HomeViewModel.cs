@@ -83,6 +83,9 @@ public sealed partial class HomeViewModel(
     public async Task OnAppearingAsync()
     {
         items.Changed += OnItemsChanged;
+        couples.Changed += OnCoupleChanged;
+        // Düğün tarihi / bütçe sayfa kapalıyken değişmiş olabilir: her açılışta cihazdan yeniden oku.
+        _couple = await couples.GetCachedCoupleAsync() ?? _couple;
         await LoadAsync();
 
         if (!_initialSyncDone)
@@ -92,7 +95,11 @@ public sealed partial class HomeViewModel(
         }
     }
 
-    public void OnDisappearing() => items.Changed -= OnItemsChanged;
+    public void OnDisappearing()
+    {
+        items.Changed -= OnItemsChanged;
+        couples.Changed -= OnCoupleChanged;
+    }
 
     [RelayCommand]
     private async Task RefreshAsync()
@@ -152,6 +159,14 @@ public sealed partial class HomeViewModel(
 
     private void OnItemsChanged(object? sender, EventArgs e) =>
         MainThread.BeginInvokeOnMainThread(async () => await LoadAsync());
+
+    /// <summary>Eş düğün tarihini ya da bütçeyi değiştirdi: yeni değerlerle yeniden çiz.</summary>
+    private void OnCoupleChanged(object? sender, EventArgs e) =>
+        MainThread.BeginInvokeOnMainThread(async () =>
+        {
+            _couple = await couples.GetCachedCoupleAsync() ?? _couple;
+            await LoadAsync();
+        });
 
     private void Rebuild(IReadOnlyList<Category> categories, IReadOnlyList<Item> allItems, DateOnly today)
     {

@@ -51,7 +51,8 @@ public static class MauiProgram
             new Supabase.SupabaseOptions
             {
                 AutoRefreshToken = true,
-                AutoConnectRealtime = false,   // canlı eşitleme 3. adımda
+                // Realtime'a giriş yapılıp çeyiz bilinince RealtimeService bağlanır (açılışta değil).
+                AutoConnectRealtime = false,
                 SessionHandler = sp.GetRequiredService<SecureStorageSessionHandler>()
             }));
 
@@ -59,6 +60,7 @@ public static class MauiProgram
         services.AddSingleton<IAuthService, AuthService>();
         services.AddSingleton<ICoupleService, CoupleService>();
         services.AddSingleton<IItemService, ItemService>();
+        services.AddSingleton<IRealtimeService, RealtimeService>();
         services.AddSingleton<IDialogService, DialogService>();
         services.AddSingleton<INavigationService, NavigationService>();
     }

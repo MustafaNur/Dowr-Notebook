@@ -4,6 +4,12 @@ namespace CeyizTakip.App.Services;
 
 public interface ICoupleService
 {
+    /// <summary>
+    /// Cihazdaki çeyiz bilgisi (ad, düğün tarihi, bütçe, davet kodu) değişince tetiklenir;
+    /// ör. eş bütçeyi değiştirdiğinde. Arka plan iş parçacığından gelebilir.
+    /// </summary>
+    event EventHandler? Changed;
+
     /// <summary>Kullanıcının üyesi olduğu çeyiz; yoksa null (eşleşme ekranına gidilir).</summary>
     Task<Couple?> GetMyCoupleAsync();
 

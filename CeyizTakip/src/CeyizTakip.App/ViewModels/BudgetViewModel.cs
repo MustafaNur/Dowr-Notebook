@@ -89,12 +89,17 @@ public sealed partial class BudgetViewModel(
     public async Task OnAppearingAsync()
     {
         items.Changed += OnItemsChanged;
+        couples.Changed += OnCoupleChanged;
         // Bütçe veya düğün tarihi başka ekranda değişmiş olabilir: her açılışta yeniden oku.
         _couple = await couples.GetCachedCoupleAsync() ?? _couple;
         await LoadAsync();
     }
 
-    public void OnDisappearing() => items.Changed -= OnItemsChanged;
+    public void OnDisappearing()
+    {
+        items.Changed -= OnItemsChanged;
+        couples.Changed -= OnCoupleChanged;
+    }
 
     /// <summary>Aşağı çekince: çeyiz bilgisini ve ürünleri sunucudan çeker.</summary>
     [RelayCommand]
@@ -136,6 +141,14 @@ public sealed partial class BudgetViewModel(
 
     private void OnItemsChanged(object? sender, EventArgs e) =>
         MainThread.BeginInvokeOnMainThread(async () => await LoadAsync());
+
+    /// <summary>Eş düğün tarihini ya da bütçeyi değiştirdi: yeni değerlerle yeniden çiz.</summary>
+    private void OnCoupleChanged(object? sender, EventArgs e) =>
+        MainThread.BeginInvokeOnMainThread(async () =>
+        {
+            _couple = await couples.GetCachedCoupleAsync() ?? _couple;
+            await LoadAsync();
+        });
 
     private void Rebuild(IReadOnlyList<Category> categories, IReadOnlyList<Item> allItems, DateOnly today)
     {

@@ -4,6 +4,7 @@ using CeyizTakip.App.Data.Local;
 using CeyizTakip.App.Data.Remote;
 using CeyizTakip.App.Resources.Strings;
 using CeyizTakip.Core.Models;
+using CeyizTakip.Core.Sync;
 
 namespace CeyizTakip.App.Services;
 
@@ -14,6 +15,8 @@ namespace CeyizTakip.App.Services;
 /// </summary>
 public sealed class CoupleService(Supabase.Client client, LocalDatabase local) : ICoupleService
 {
+    public event EventHandler? Changed;
+
     public async Task<Couple?> GetMyCoupleAsync()
     {
         // RLS sayesinde yalnızca kullanıcının üyesi olduğu çeyiz döner.
@@ -89,12 +92,17 @@ public sealed class CoupleService(Supabase.Client client, LocalDatabase local) :
             return null;
 
         var couple = record.ToModel();
+        var before = await GetCachedCoupleAsync();
         var db = await local.GetAsync();
         await db.RunInTransactionAsync(tran =>
         {
             tran.DeleteAll<LocalCouple>();
             tran.Insert(Mappers.ToLocal(couple));
         });
+
+        // Yalnızca ekranda görünen bir bilgi değiştiyse haber ver (gereksiz yenileme olmasın).
+        if (RealtimeChangeFilter.HasCoupleChanged(before, couple))
+            Changed?.Invoke(this, EventArgs.Empty);
         return couple;
     }
 }

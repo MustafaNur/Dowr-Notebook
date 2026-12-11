@@ -1,11 +1,22 @@
 namespace CeyizTakip.App.Services;
 
-public sealed class NavigationService(IAuthService auth, ICoupleService couples) : INavigationService
+public sealed class NavigationService(
+    IAuthService auth,
+    ICoupleService couples,
+    IRealtimeService realtime) : INavigationService
 {
     public Task GoToLoginAsync() => GoAsync($"//{Routes.Login}");
     public Task GoToPairingAsync() => GoAsync($"//{Routes.Pairing}");
     public Task GoToSetupAsync() => GoAsync($"//{Routes.Setup}");
-    public Task GoToMainAsync() => GoAsync($"//{Routes.Main}");
+
+    public Task GoToMainAsync()
+    {
+        // Ana ekrana gelindiyse giriş yapılmış ve çeyiz kurulmuş demektir: canlı eşitlemeyi başlat.
+        // Beklenmez; bağlantı arka planda kurulur, hata fırlatmaz.
+        _ = realtime.StartAsync();
+        return GoAsync($"//{Routes.Main}");
+    }
+
     public Task GoToListsAsync() => GoAsync($"//{Routes.Main}/{Routes.Lists}");
 
     public Task GoToItemAsync(Guid? id) =>

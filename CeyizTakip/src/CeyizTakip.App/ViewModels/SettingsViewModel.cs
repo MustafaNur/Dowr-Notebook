@@ -8,6 +8,7 @@ namespace CeyizTakip.App.ViewModels;
 public sealed partial class SettingsViewModel(
     ICoupleService couples,
     IAuthService auth,
+    IRealtimeService realtime,
     INavigationService navigation) : BaseViewModel
 {
     [ObservableProperty]
@@ -27,6 +28,8 @@ public sealed partial class SettingsViewModel(
     [RelayCommand]
     private Task SignOutAsync() => RunAsync(async () =>
     {
+        // Önce abonelik kapanır: yerel kopya silinirken araya bir eşitleme girmesin.
+        await realtime.StopAsync();
         await auth.SignOutAsync();
         await navigation.GoToLoginAsync();
     });
