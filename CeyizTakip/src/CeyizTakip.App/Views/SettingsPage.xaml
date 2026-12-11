@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:vm="clr-namespace:CeyizTakip.App.ViewModels"
              xmlns:s="clr-namespace:CeyizTakip.App.Resources.Strings"
              x:Class="CeyizTakip.App.Views.SettingsPage"
@@ -12,7 +13,7 @@
                 <Label Text="{Binding CoupleName}" Style="{StaticResource Header}" />
                 <Label Text="{x:Static s:Strings.InviteCodeLabel}" Style="{StaticResource Muted}" />
                 <Label Text="{Binding InviteCode}" FontSize="28" FontAttributes="Bold" CharacterSpacing="6"
-                       TextColor="{StaticResource PrimaryDark}" />
+                       TextColor="{toolkit:AppThemeResource PrimaryDark}" />
                 <Label Text="{x:Static s:Strings.InviteCodeHint}" Style="{StaticResource Muted}" />
             </VerticalStackLayout>
         </Border>

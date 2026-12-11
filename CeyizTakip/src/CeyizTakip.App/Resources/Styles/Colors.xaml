@@ -1,13 +1,46 @@
 <?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Uygulamanın tüm renkleri burada, tek yerde.
+    Her renk açık (Light) ve koyu (Dark) tonuyla tanımlıdır; telefon koyu moddaysa koyu ton kullanılır.
+    Sayfalarda sabit renk yazılmaz: {toolkit:AppThemeResource AnahtarAdı} ya da hazır stiller kullanılır.
+    Renk paletini değiştirmek için yalnızca bu dosyayı düzenlemek yeterlidir.
+-->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
-    <Color x:Key="Primary">#A8476A</Color>
-    <Color x:Key="PrimaryDark">#7E3350</Color>
-    <Color x:Key="Accent">#D9A441</Color>
-    <Color x:Key="Background">#FBF7F5</Color>
-    <Color x:Key="Surface">#FFFFFF</Color>
-    <Color x:Key="TextPrimary">#2B2124</Color>
-    <Color x:Key="TextSecondary">#76676C</Color>
-    <Color x:Key="Danger">#C0392B</Color>
-    <Color x:Key="Border">#E8DDE0</Color>
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit">
+
+    <!-- Ana renk: gül kurusu -->
+    <toolkit:AppThemeColor x:Key="Primary" Light="#A85862" Dark="#D48A93" />
+    <!-- Ana rengin üstündeki yazı (düğme yazısı) -->
+    <toolkit:AppThemeColor x:Key="OnPrimary" Light="#FFFBF9" Dark="#2A1A1D" />
+    <!-- Başlıklar ve vurgulu metin: şarap -->
+    <toolkit:AppThemeColor x:Key="PrimaryDark" Light="#7F3E48" Dark="#F0B9C0" />
+    <!-- Ana rengin açık zemini (simge kutuları, "Öncelikli" rozeti) -->
+    <toolkit:AppThemeColor x:Key="PrimaryTint" Light="#F4E3E1" Dark="#3E262A" />
+
+    <!-- İkincil vurgu: altın (aylık hedef, son tarih) -->
+    <toolkit:AppThemeColor x:Key="Accent" Light="#C49A5C" Dark="#D9B47A" />
+    <toolkit:AppThemeColor x:Key="AccentTint" Light="#F6EBDA" Dark="#3A2E1C" />
+    <toolkit:AppThemeColor x:Key="AccentText" Light="#98621F" Dark="#E6C38C" />
+
+    <!-- Zeminler -->
+    <toolkit:AppThemeColor x:Key="Background" Light="#F8F0EC" Dark="#1A1214" />
+    <toolkit:AppThemeColor x:Key="Surface" Light="#FFFBF9" Dark="#251B1E" />
+    <!-- Sekme anahtarı gibi gömülü alanların zemini -->
+    <toolkit:AppThemeColor x:Key="SurfaceSunken" Light="#EFE2DE" Dark="#33262A" />
+    <toolkit:AppThemeColor x:Key="Border" Light="#EEDFDB" Dark="#3A2C30" />
+
+    <!-- Metin -->
+    <toolkit:AppThemeColor x:Key="TextPrimary" Light="#3B2B2E" Dark="#F3E7E9" />
+    <toolkit:AppThemeColor x:Key="TextSecondary" Light="#77626A" Dark="#B9A3A8" />
+
+    <!-- Saydam. Stillerde "Transparent" yerine bu kullanılır: genel düğme stili temaya bağlı olduğundan,
+         tema değişince sabit "Transparent" değeri ezilebiliyor. -->
+    <toolkit:AppThemeColor x:Key="Clear" Light="Transparent" Dark="Transparent" />
+
+    <!-- Durum renkleri -->
+    <toolkit:AppThemeColor x:Key="Success" Light="#4C7A45" Dark="#9CCB92" />
+    <toolkit:AppThemeColor x:Key="SuccessTint" Light="#E4EFDF" Dark="#1F3320" />
+    <toolkit:AppThemeColor x:Key="Danger" Light="#B03A3A" Dark="#F08A8A" />
+    <toolkit:AppThemeColor x:Key="DangerTint" Light="#FBE9E9" Dark="#3D1E1F" />
 </ResourceDictionary>
