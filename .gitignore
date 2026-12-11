@@ -19,3 +19,6 @@ appsettings.*.json
 # Supabase CLI yerel dosyaları
 supabase/.branches/
 supabase/.temp/
+
+# Oturumlar arası "sonraki adım" notları (yalnızca yerelde)
+docs/sonraki-adim-*.md
