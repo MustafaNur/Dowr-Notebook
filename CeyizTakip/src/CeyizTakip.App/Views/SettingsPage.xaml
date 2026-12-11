@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- Ayarlar ekranı (tasarım: docs/tasarim/ekranlar.html, "Ayarlar") -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
@@ -6,20 +7,100 @@
              xmlns:s="clr-namespace:CeyizTakip.App.Resources.Strings"
              x:Class="CeyizTakip.App.Views.SettingsPage"
              x:DataType="vm:SettingsViewModel"
+             Shell.NavBarIsVisible="False"
              Title="{x:Static s:Strings.TabSettings}">
-    <VerticalStackLayout Padding="24" Spacing="16">
-        <Border Style="{StaticResource Card}">
-            <VerticalStackLayout Spacing="6">
-                <Label Text="{Binding CoupleName}" Style="{StaticResource Header}" />
-                <Label Text="{x:Static s:Strings.InviteCodeLabel}" Style="{StaticResource Muted}" />
-                <Label Text="{Binding InviteCode}" FontSize="28" FontFamily="SansBold" CharacterSpacing="6"
-                       TextColor="{toolkit:AppThemeResource PrimaryDark}" />
-                <Label Text="{x:Static s:Strings.InviteCodeHint}" Style="{StaticResource Muted}" />
-            </VerticalStackLayout>
-        </Border>
 
-        <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorText}" />
-        <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
-        <Button Text="{x:Static s:Strings.SignOut}" Command="{Binding SignOutCommand}" IsEnabled="{Binding IsNotBusy}" />
-    </VerticalStackLayout>
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16,20,32" Spacing="12">
+
+            <Label Text="{x:Static s:Strings.TabSettings}" Style="{StaticResource Title}" />
+
+            <!-- ===== Çift kartı: baş harfler ve ad ===== -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Border StrokeThickness="3" StrokeShape="Ellipse" WidthRequest="60" HeightRequest="60"
+                            HorizontalOptions="Center"
+                            Stroke="{toolkit:AppThemeResource Surface}"
+                            BackgroundColor="{toolkit:AppThemeResource PrimaryTint}">
+                        <Label Text="{Binding Initials}" FontFamily="SerifBold" FontSize="20"
+                               TextColor="{toolkit:AppThemeResource PrimaryDark}"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <Label Text="{Binding DisplayName}" Style="{StaticResource DisplayTitle}" FontSize="28"
+                           TextColor="{toolkit:AppThemeResource PrimaryDark}"
+                           HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ===== Davet kodu (kopyalanabilir) ===== -->
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="4">
+                    <Label Text="{x:Static s:Strings.InviteCodeLabel}" Style="{StaticResource Muted}" />
+                    <Label Grid.Row="1" Text="{Binding InviteCode}" FontSize="30" FontFamily="SansBold"
+                           CharacterSpacing="6" VerticalOptions="Center"
+                           TextColor="{toolkit:AppThemeResource PrimaryDark}" />
+                    <Button Grid.Row="1" Grid.Column="1" Text="{Binding CopyText}"
+                            Command="{Binding CopyInviteCodeCommand}"
+                            Style="{StaticResource SecondaryButton}" CornerRadius="20"
+                            MinimumHeightRequest="40" HeightRequest="40" Padding="16,0" FontSize="14"
+                            VerticalOptions="Center" />
+                    <Label Grid.Row="2" Grid.ColumnSpan="2" Text="{x:Static s:Strings.InviteCodeHint}"
+                           Style="{StaticResource Muted}" />
+                </Grid>
+            </Border>
+
+            <!-- ===== Çeyiz bilgileri: ad, düğün tarihi, toplam bütçe ===== -->
+            <Label Text="{x:Static s:Strings.SettingsCoupleSection}" Style="{StaticResource SectionHeader}"
+                   Margin="0,6,0,0" />
+
+            <Border Style="{StaticResource Card}" Padding="16,4">
+                <VerticalStackLayout>
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" MinimumHeightRequest="52">
+                        <Label Text="{x:Static s:Strings.SettingsName}" VerticalOptions="Center" FontSize="15" />
+                        <Entry Grid.Column="1" Text="{Binding Name}"
+                               Placeholder="{x:Static s:Strings.SettingsNamePlaceholder}"
+                               MaxLength="60" HorizontalTextAlignment="End" VerticalOptions="Center" />
+                    </Grid>
+                    <BoxView Style="{StaticResource Divider}" />
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="52">
+                        <Label Text="{x:Static s:Strings.WeddingDate}" VerticalOptions="Center" FontSize="15" />
+                        <DatePicker Grid.Column="1" Date="{Binding WeddingDate}"
+                                    MinimumDate="{Binding MinimumWeddingDate}"
+                                    Format="d MMMM yyyy" VerticalOptions="Center" />
+                    </Grid>
+                    <BoxView Style="{StaticResource Divider}" />
+
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" MinimumHeightRequest="52">
+                        <Label Text="{x:Static s:Strings.BudgetTotalHeader}" VerticalOptions="Center" FontSize="15" />
+                        <Entry Grid.Column="1" Text="{Binding BudgetText}"
+                               Placeholder="{x:Static s:Strings.TotalBudgetPlaceholder}"
+                               Keyboard="Numeric" HorizontalTextAlignment="End" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="₺" Style="{StaticResource Muted}" FontSize="15"
+                               VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorText}" />
+
+            <Border Style="{StaticResource SuccessNote}" IsVisible="{Binding HasSuccess}">
+                <Label Text="{Binding SuccessMessage}" FontSize="14"
+                       TextColor="{toolkit:AppThemeResource Success}" />
+            </Border>
+
+            <!-- Değişiklik varsa kaydet / vazgeç -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" IsVisible="{Binding HasChanges}">
+                <Button Text="{x:Static s:Strings.Cancel}" Command="{Binding RevertCommand}"
+                        Style="{StaticResource SecondaryButton}" IsEnabled="{Binding IsNotBusy}" />
+                <Button Grid.Column="1" Text="{x:Static s:Strings.Save}" Command="{Binding SaveCommand}"
+                        IsEnabled="{Binding IsNotBusy}" />
+            </Grid>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+            <Button Text="{x:Static s:Strings.SignOut}" Command="{Binding SignOutCommand}"
+                    Style="{StaticResource DangerButton}" IsEnabled="{Binding IsNotBusy}" Margin="0,8,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

@@ -85,6 +85,22 @@ public sealed class CoupleService(Supabase.Client client, LocalDatabase local) :
         return await CacheAsync(record) ?? throw new AppException(Strings.UnknownError);
     }
 
+    public async Task<Couple> UpdateCoupleAsync(Guid coupleId, string name, DateOnly weddingDate, decimal totalBudget)
+    {
+        // Doğrudan tabloya yazılır: authenticated rolünün yalnızca bu üç sütunda UPDATE yetkisi var,
+        // couples_update RLS kuralı yalnızca üyesi olunan çeyize izin verir, updated_at'i trigger yeniler.
+        // Set(...) yalnızca verilen sütunları gönderir (tüm satırı göndermek yetki hatası verirdi).
+        var response = await client.From<CoupleRecord>()
+            .Where(c => c.Id == coupleId)
+            .Set(c => c.Name, name)
+            .Set(c => c.WeddingDate!, weddingDate.ToDateTime(TimeOnly.MinValue))
+            .Set(c => c.TotalBudget, totalBudget)
+            .Update();
+
+        // Satır dönmediyse RLS izin vermedi (üye değiliz) ya da çeyiz yok.
+        return await CacheAsync(response.Model) ?? throw new AppException(Strings.CoupleNotFound);
+    }
+
     /// <summary>Sunucudan gelen çeyizi cihaza yazar (tek satır tutulur).</summary>
     private async Task<Couple?> CacheAsync(CoupleRecord? record)
     {

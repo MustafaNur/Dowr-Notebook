@@ -143,6 +143,16 @@ public static class Strings
     public const string InviteCodeLabel = "Davet kodu";
     public const string InviteCodeHint = "Eşiniz bu kodla çeyize katılabilir.";
     public const string SignOut = "Çıkış yap";
+    public const string Copy = "Kopyala";
+    public const string Copied = "Kopyalandı";
+    public const string SettingsCoupleSection = "Çeyiz";
+    public const string SettingsName = "Çeyiz adı";
+    public const string SettingsNamePlaceholder = "ör. Ayşe & Can";
+    public const string SettingsSaved = "Kaydedildi. Eşinizin telefonunda da birkaç saniye içinde görünür.";
+    public const string SettingsOffline = "İnternet bağlantısı yok. Düğün tarihi ve bütçe yalnızca çevrimiçiyken kaydedilebilir.";
+    public const string CoupleNameRequired = "Çeyiz adını yazın.";
+    public const string CoupleNameTooLong = "Çeyiz adı en fazla 60 karakter olabilir.";
+    public const string BudgetTooLarge = "Bütçe çok büyük; en fazla ₺9.999.999.999,99 olabilir.";
 
     // Hatalar
     public const string NetworkError = "Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edin.";

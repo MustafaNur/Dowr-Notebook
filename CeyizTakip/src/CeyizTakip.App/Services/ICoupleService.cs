@@ -28,4 +28,10 @@ public interface ICoupleService
     /// </summary>
     Task<Couple> CompleteSetupAsync(Guid coupleId, DateOnly weddingDate, decimal totalBudget,
         IReadOnlyCollection<Category> categories, IReadOnlyCollection<Item> items);
+
+    /// <summary>
+    /// Ayarlar'dan çeyiz adı, düğün tarihi ve toplam bütçeyi günceller (çevrimiçi olmalı).
+    /// Başarılı olunca cihazdaki kopya yenilenir ve <see cref="Changed"/> tetiklenir.
+    /// </summary>
+    Task<Couple> UpdateCoupleAsync(Guid coupleId, string name, DateOnly weddingDate, decimal totalBudget);
 }
