@@ -152,6 +152,49 @@ public class BudgetCalculatorTests
         Assert.Equal(new CategoryTotal(bath, 100m, 0m), result[1]);
     }
 
+    // --- Bütçe çubuğu yüzdeleri ---
+
+    [Theory]
+    [InlineData(250000, 86450, 121300, 35, 48, 17)]   // tasarımdaki örnek
+    [InlineData(1000, 0, 0, 0, 0, 100)]               // hiç harcama yok
+    [InlineData(1000, 1000, 0, 100, 0, 0)]            // tamamı harcandı
+    [InlineData(1000, 600, 600, 60, 40, 0)]           // planlanan taşıyor: boş 0, planlanan kırpılır
+    [InlineData(1000, 1500, 200, 100, 0, 0)]          // harcanan bile taşıyor
+    [InlineData(1000, 333, 333, 33, 34, 33)]          // yuvarlama sonrası toplam yine 100
+    public void Split_PercentagesAlwaysSumTo100(
+        decimal total, decimal spent, decimal planned, int expSpent, int expPlanned, int expFree)
+    {
+        var split = BudgetCalculator.Split(total, spent, planned);
+
+        Assert.Equal(new BudgetSplit(expSpent, expPlanned, expFree), split);
+        Assert.Equal(100, split.SpentPercent + split.PlannedPercent + split.FreePercent);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-5)]
+    public void Split_WithoutBudget_IsAllZero(decimal total)
+        => Assert.Equal(new BudgetSplit(0, 0, 0), BudgetCalculator.Split(total, 100m, 100m));
+
+    // --- Kategori çubuğu ölçeği ---
+
+    [Fact]
+    public void CategoryScale_IsTotalBudget_WhenNoCategoryExceedsIt()
+        => Assert.Equal(1000m, BudgetCalculator.CategoryScale(1000m,
+            [new CategoryTotal(null, 300m, 200m), new CategoryTotal(null, 100m, 0m)]));
+
+    [Fact]
+    public void CategoryScale_IsLargestCategory_WhenItExceedsBudget()
+        => Assert.Equal(1500m, BudgetCalculator.CategoryScale(1000m,
+            [new CategoryTotal(null, 1000m, 500m)]));
+
+    [Fact]
+    public void CategoryScale_WithoutBudget_IsLargestCategory_OrZero()
+    {
+        Assert.Equal(400m, BudgetCalculator.CategoryScale(0m, [new CategoryTotal(null, 400m, 0m)]));
+        Assert.Equal(0m, BudgetCalculator.CategoryScale(0m, []));
+    }
+
     // --- Öne çıkan alınacaklar ---
 
     [Fact]

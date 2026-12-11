@@ -1,12 +1,192 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- Bütçe ekranı (tasarım: docs/tasarim/ekran/butce.png) -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:vm="clr-namespace:CeyizTakip.App.ViewModels"
              xmlns:s="clr-namespace:CeyizTakip.App.Resources.Strings"
              x:Class="CeyizTakip.App.Views.BudgetPage"
+             x:DataType="vm:BudgetViewModel"
+             Shell.NavBarIsVisible="False"
              Title="{x:Static s:Strings.TabBudget}">
-    <!-- İskelet: içerik yol haritasının 3. adımında eklenecek -->
-    <VerticalStackLayout Padding="24" Spacing="8" VerticalOptions="Center">
-        <Label Text="{x:Static s:Strings.TabBudget}" Style="{StaticResource Header}" HorizontalOptions="Center" />
-        <Label Text="{x:Static s:Strings.ComingSoon}" Style="{StaticResource Muted}" HorizontalTextAlignment="Center" />
-    </VerticalStackLayout>
+
+    <!-- Aşağı çekince sunucuyla eşitler -->
+    <RefreshView IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}">
+        <ScrollView>
+            <VerticalStackLayout Padding="20,16,20,32" Spacing="14">
+
+                <Label Text="{x:Static s:Strings.TabBudget}" Style="{StaticResource Title}" />
+
+                <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorText}" />
+
+                <!-- ===== Toplam bütçe kartı: harcanan / planlanan / boş oranı ===== -->
+                <Border Style="{StaticResource HeroCard}" Padding="20,18">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="{x:Static s:Strings.BudgetTotalHeader}" FontSize="15"
+                               TextColor="{toolkit:AppThemeResource OnPrimary}" />
+                        <Label Text="{Binding TotalBudgetText}" FontFamily="SansBold" FontSize="38"
+                               TextColor="{toolkit:AppThemeResource OnPrimary}" />
+
+                        <!-- Yığılmış çubuk: sütun genişlikleri yüzdelerdir (toplamı 100) -->
+                        <Border StrokeThickness="0" StrokeShape="RoundRectangle 5" HeightRequest="10" Margin="0,8,0,4">
+                            <Grid ColumnSpacing="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="{Binding SpentWidth}" />
+                                    <ColumnDefinition Width="{Binding PlannedWidth}" />
+                                    <ColumnDefinition Width="{Binding FreeWidth}" />
+                                </Grid.ColumnDefinitions>
+                                <BoxView Color="{toolkit:AppThemeResource OnPrimary}" />
+                                <BoxView Grid.Column="1" Color="{toolkit:AppThemeResource Accent}" />
+                                <BoxView Grid.Column="2" Color="{toolkit:AppThemeResource OnPrimary}" Opacity="0.3" />
+                            </Grid>
+                        </Border>
+
+                        <Grid ColumnDefinitions="*,*,Auto">
+                            <Label FontSize="13" TextColor="{toolkit:AppThemeResource OnPrimary}">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="● " />
+                                        <Span Text="{x:Static s:Strings.BudgetSpent}" />
+                                        <Span Text=" " />
+                                        <Span Text="{Binding SpentPercentText}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                            <Label Grid.Column="1" FontSize="13" HorizontalOptions="Center"
+                                   TextColor="{toolkit:AppThemeResource AccentTint}">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="● " TextColor="{toolkit:AppThemeResource Accent}" />
+                                        <Span Text="{x:Static s:Strings.BudgetPlanned}" />
+                                        <Span Text=" " />
+                                        <Span Text="{Binding PlannedPercentText}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                            <Label Grid.Column="2" FontSize="13" TextColor="{toolkit:AppThemeResource OnPrimary}">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{x:Static s:Strings.BudgetFree}" />
+                                        <Span Text=" " />
+                                        <Span Text="{Binding FreePercentText}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ===== Dört özet kutusu ===== -->
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{x:Static s:Strings.BudgetSpent}" Style="{StaticResource Muted}" />
+                            <Label Text="{Binding SpentText}" FontFamily="SansBold" FontSize="22" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{x:Static s:Strings.BudgetPlanned}" Style="{StaticResource Muted}" />
+                            <Label Text="{Binding PlannedText}" FontFamily="SansBold" FontSize="22" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{x:Static s:Strings.BudgetRemaining}" Style="{StaticResource Muted}" />
+                            <Label Text="{Binding RemainingText}" FontFamily="SansBold" FontSize="22">
+                                <Label.Triggers>
+                                    <!-- Bütçe aşıldıysa kalan eksiye düşer: kırmızı -->
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsRemainingNegative}" Value="True">
+                                        <Setter Property="TextColor" Value="{toolkit:AppThemeResource Danger}" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </VerticalStackLayout>
+                    </Border>
+                    <!-- Aylık hedef: altın vurgu -->
+                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}"
+                            BackgroundColor="{toolkit:AppThemeResource AccentTint}"
+                            Stroke="{toolkit:AppThemeResource Accent}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label FontSize="14" LineBreakMode="TailTruncation"
+                                   TextColor="{toolkit:AppThemeResource AccentText}">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{x:Static s:Strings.BudgetMonthlyTarget}" />
+                                        <Span Text="{Binding MonthsLeftText}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                            <Label Text="{Binding MonthlyTargetText}" FontFamily="SansBold" FontSize="22"
+                                   TextColor="{toolkit:AppThemeResource AccentText}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- ===== Bütçe durumu notu: içinde / aşım / bütçe yok ===== -->
+                <Border Style="{StaticResource SuccessNote}" Padding="16,14" IsVisible="{Binding IsWithinBudget}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Border StrokeShape="Ellipse" StrokeThickness="2" Stroke="{toolkit:AppThemeResource Success}"
+                                WidthRequest="24" HeightRequest="24" VerticalOptions="Center">
+                            <Label Text="✓" FontFamily="SansBold" FontSize="13" TextColor="{toolkit:AppThemeResource Success}"
+                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Label Grid.Column="1" Text="{x:Static s:Strings.BudgetWithinNote}" FontSize="15"
+                               TextColor="{toolkit:AppThemeResource Success}" VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource DangerNote}" Padding="16,14" IsVisible="{Binding IsOverBudget}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Border StrokeShape="Ellipse" StrokeThickness="2" Stroke="{toolkit:AppThemeResource Danger}"
+                                WidthRequest="24" HeightRequest="24" VerticalOptions="Center">
+                            <Label Text="!" FontFamily="SansBold" FontSize="14" TextColor="{toolkit:AppThemeResource Danger}"
+                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Label Grid.Column="1" Text="{Binding OverBudgetText}" FontSize="15"
+                               TextColor="{toolkit:AppThemeResource Danger}" VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+
+                <Label Text="{x:Static s:Strings.BudgetNotSet}" Style="{StaticResource Muted}"
+                       IsVisible="{Binding IsBudgetMissing}" />
+
+                <!-- ===== Kategori dağılımı ===== -->
+                <Label Text="{x:Static s:Strings.BudgetByCategoryHeader}" Style="{StaticResource SectionHeader}" />
+
+                <Label Text="{x:Static s:Strings.BudgetCategoriesEmpty}" Style="{StaticResource Muted}"
+                       IsVisible="{Binding IsCategoriesEmpty}" />
+
+                <Border Style="{StaticResource Card}" Padding="16,14" IsVisible="{Binding HasCategories}">
+                    <VerticalStackLayout Spacing="14" BindableLayout.ItemsSource="{Binding Categories}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:BudgetCategoryRow">
+                                <VerticalStackLayout Spacing="8">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                        <Label Text="{Binding Icon}" FontSize="16" VerticalOptions="Center" />
+                                        <Label Grid.Column="1" Text="{Binding Name}" FontSize="16"
+                                               VerticalOptions="Center" LineBreakMode="TailTruncation" />
+                                        <Label Grid.Column="2" Text="{Binding TotalText}" FontFamily="SansBold" FontSize="16" />
+                                    </Grid>
+                                    <!-- Koyu: harcanan, altın: planlanan, gri: bütçede kalan pay -->
+                                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 5" HeightRequest="10"
+                                            BackgroundColor="{toolkit:AppThemeResource SurfaceSunken}">
+                                        <Grid ColumnSpacing="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="{Binding SpentWidth}" />
+                                                <ColumnDefinition Width="{Binding PlannedWidth}" />
+                                                <ColumnDefinition Width="{Binding RestWidth}" />
+                                            </Grid.ColumnDefinitions>
+                                            <BoxView Color="{toolkit:AppThemeResource Primary}" />
+                                            <BoxView Grid.Column="1" Color="{toolkit:AppThemeResource Accent}" />
+                                        </Grid>
+                                    </Border>
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
 </ContentPage>

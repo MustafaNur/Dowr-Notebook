@@ -83,6 +83,7 @@ public static class MauiProgram
         services.AddTransient<ItemDetailPage>();
         services.AddTransient<ItemDetailViewModel>();
         services.AddTransient<BudgetPage>();
+        services.AddTransient<BudgetViewModel>();
         services.AddTransient<SettingsPage>();
         services.AddTransient<SettingsViewModel>();
     }

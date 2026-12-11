@@ -88,6 +88,20 @@ public static class Strings
     public const string ItemOverdue = "Gecikti";
     public const string UrgentBadge = "Acil";
 
+    // Bütçe
+    public const string BudgetTotalHeader = "Toplam bütçe";
+    public const string BudgetSpent = "Harcanan";
+    public const string BudgetPlanned = "Planlanan";
+    public const string BudgetRemaining = "Kalan";
+    public const string BudgetFree = "Boş";
+    public const string BudgetMonthlyTarget = "Aylık hedef";
+    public const string BudgetMonthsLeftFormat = " · {0} ay";
+    public const string BudgetWithinNote = "Planlanan harcama kalan bütçenin içinde.";
+    public const string BudgetByCategoryHeader = "Kategori dağılımı";
+    public const string BudgetNotSet = "Toplam bütçe girilmedi. Ayarlar'dan ekleyebilirsiniz.";
+    public const string BudgetCategoriesEmpty = "Fiyatı girilmiş ürün yok. Ürünlere tahmini fiyat ekledikçe dağılım burada görünür.";
+    public const string PercentFormat = "%{0}";
+
     // Listeler
     public const string ToBuyTabFormat = "Alınacaklar ({0})";
     public const string BoughtTabFormat = "Alınanlar ({0})";

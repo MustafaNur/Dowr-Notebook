@@ -84,6 +84,31 @@ public static class BudgetCalculator
             .OrderByDescending(c => c.Total)
             .ToList();
 
+    /// <summary>
+    /// Toplam bütçenin harcanan / planlanan / boş yüzdeleri (bütçe kartındaki çubuk).
+    /// Toplamları her zaman 100'dür; bütçe aşılırsa önce boş, sonra planlanan payı küçülür.
+    /// Bütçe girilmemişse (≤ 0) hepsi 0.
+    /// </summary>
+    public static BudgetSplit Split(decimal totalBudget, decimal spent, decimal planned)
+    {
+        if (totalBudget <= 0) return new BudgetSplit(0, 0, 0);
+
+        int spentPercent = PercentOf(spent, totalBudget);
+        int usedPercent = Math.Max(spentPercent, PercentOf(spent + Math.Max(0m, planned), totalBudget));
+        return new BudgetSplit(spentPercent, usedPercent - spentPercent, 100 - usedPercent);
+    }
+
+    /// <summary>
+    /// Kategori çubuklarının ölçeği: toplam bütçe; ama bir kategori bütçeyi aşıyorsa o kategorinin tutarı.
+    /// Böylece hiçbir çubuk taşmaz. Hiç tutar yoksa 0.
+    /// </summary>
+    public static decimal CategoryScale(decimal totalBudget, IEnumerable<CategoryTotal> categories)
+        => Math.Max(Math.Max(0m, totalBudget), categories.Select(c => c.Total).DefaultIfEmpty(0m).Max());
+
+    /// <summary>part / whole, 0–100 arasına sıkıştırılmış ve en yakın tama yuvarlanmış yüzde.</summary>
+    private static int PercentOf(decimal part, decimal whole)
+        => (int)Math.Clamp(Math.Round(part * 100m / whole, MidpointRounding.AwayFromZero), 0m, 100m);
+
     /// <summary>Tamamlanma: alınan ürün sayısı / toplam (silinmişler hariç; adet değil ürün sayılır).</summary>
     public static Completion CompletionOf(IEnumerable<Item> items)
     {

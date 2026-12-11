@@ -17,6 +17,9 @@ public sealed record CategoryTotal(Guid? CategoryId, decimal Spent, decimal Plan
     public decimal Total => Spent + Planned;
 }
 
+/// <summary>Toplam bütçenin yüzde dağılımı (toplamı 100, bütçe yoksa hepsi 0).</summary>
+public sealed record BudgetSplit(int SpentPercent, int PlannedPercent, int FreePercent);
+
 /// <summary>Ana sayfada öne çıkan alınacak ürün. <see cref="IsUrgent"/> = vurgulanmalı.</summary>
 public sealed record FeaturedItem(Models.Item Item, bool IsUrgent);
 
