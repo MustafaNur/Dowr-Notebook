@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:s="clr-namespace:CeyizTakip.App.Resources.Strings"
+             x:Class="CeyizTakip.App.Views.HomePage"
+             Title="{x:Static s:Strings.TabHome}">
+    <!-- İskelet: içerik yol haritasının 3. adımında eklenecek -->
+    <VerticalStackLayout Padding="24" Spacing="8" VerticalOptions="Center">
+        <Label Text="{x:Static s:Strings.TabHome}" Style="{StaticResource Header}" HorizontalOptions="Center" />
+        <Label Text="{x:Static s:Strings.ComingSoon}" Style="{StaticResource Muted}" HorizontalTextAlignment="Center" />
+    </VerticalStackLayout>
+</ContentPage>

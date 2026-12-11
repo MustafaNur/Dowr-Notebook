@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CeyizTakip.App.ViewModels"
+             xmlns:s="clr-namespace:CeyizTakip.App.Resources.Strings"
+             x:Class="CeyizTakip.App.Views.PairingPage"
+             x:DataType="vm:PairingViewModel">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,56,24,24" Spacing="16" MaximumWidthRequest="480">
+            <Label Text="{x:Static s:Strings.PairingTitle}" Style="{StaticResource Title}" />
+            <Label Text="{x:Static s:Strings.PairingIntro}" Style="{StaticResource Muted}" />
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{x:Static s:Strings.CreateCoupleHeader}" Style="{StaticResource Header}" />
+                    <Entry Placeholder="{x:Static s:Strings.CoupleName}" Text="{Binding CoupleName}" />
+                    <Button Text="{x:Static s:Strings.CreateCoupleButton}" Command="{Binding CreateCommand}"
+                            IsEnabled="{Binding IsNotBusy}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{x:Static s:Strings.JoinCoupleHeader}" Style="{StaticResource Header}" />
+                    <Entry Placeholder="{x:Static s:Strings.InviteCode}" Text="{Binding InviteCode}"
+                           MaxLength="6" Keyboard="Plain" IsSpellCheckEnabled="False" IsTextPredictionEnabled="False"
+                           FontSize="20" CharacterSpacing="4" HorizontalTextAlignment="Center" />
+                    <Button Text="{x:Static s:Strings.JoinCoupleButton}" Command="{Binding JoinCommand}"
+                            IsEnabled="{Binding IsNotBusy}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorText}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Button Text="{x:Static s:Strings.SignOut}" Command="{Binding SignOutCommand}" Style="{StaticResource LinkButton}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

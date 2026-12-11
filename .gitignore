@@ -1,0 +1,21 @@
+# .NET derleme çıktıları
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+TestResults/
+
+# Gizli ayarlar (depoda yalnızca *.example şablonları bulunur)
+appsettings.json
+appsettings.*.json
+!appsettings.example.json
+.env
+.env.*
+!.env.example
+
+# Supabase CLI yerel dosyaları
+supabase/.branches/
+supabase/.temp/

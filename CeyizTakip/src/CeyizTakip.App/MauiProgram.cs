@@ -1,0 +1,67 @@
+using CeyizTakip.App.Services;
+using CeyizTakip.App.ViewModels;
+using CeyizTakip.App.Views;
+using CommunityToolkit.Maui;
+using Microsoft.Extensions.Logging;
+
+namespace CeyizTakip.App;
+
+public static class MauiProgram
+{
+    public static MauiApp CreateMauiApp()
+    {
+        var builder = MauiApp.CreateBuilder();
+        builder
+            .UseMauiApp<App>()
+            .UseMauiCommunityToolkit();
+
+#if DEBUG
+        builder.Logging.AddDebug();
+#endif
+
+        RegisterServices(builder.Services);
+        RegisterPages(builder.Services);
+
+        return builder.Build();
+    }
+
+    private static void RegisterServices(IServiceCollection services)
+    {
+        var settings = SupabaseSettings.Load();
+        services.AddSingleton(settings);
+
+        services.AddSingleton<SecureStorageSessionHandler>();
+        services.AddSingleton(sp => new Supabase.Client(
+            // Ayar yoksa geçersiz ama zararsız bir adres verilir; açılış ekranı uyarı gösterir.
+            settings.IsValid ? settings.Url : "https://ayar-eksik.invalid",
+            settings.IsValid ? settings.PublishableKey : "ayar-eksik",
+            new Supabase.SupabaseOptions
+            {
+                AutoRefreshToken = true,
+                AutoConnectRealtime = false,   // canlı eşitleme 3. adımda
+                SessionHandler = sp.GetRequiredService<SecureStorageSessionHandler>()
+            }));
+
+        services.AddSingleton<IAuthService, AuthService>();
+        services.AddSingleton<ICoupleService, CoupleService>();
+        services.AddSingleton<INavigationService, NavigationService>();
+    }
+
+    private static void RegisterPages(IServiceCollection services)
+    {
+        services.AddSingleton<AppShell>();
+
+        services.AddTransient<StartupPage>();
+        services.AddTransient<StartupViewModel>();
+        services.AddTransient<LoginPage>();
+        services.AddTransient<LoginViewModel>();
+        services.AddTransient<PairingPage>();
+        services.AddTransient<PairingViewModel>();
+
+        services.AddTransient<HomePage>();
+        services.AddTransient<ListsPage>();
+        services.AddTransient<BudgetPage>();
+        services.AddTransient<SettingsPage>();
+        services.AddTransient<SettingsViewModel>();
+    }
+}

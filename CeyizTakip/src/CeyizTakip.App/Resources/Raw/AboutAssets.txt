@@ -1,0 +1,2 @@
+Bu klasördeki dosyalar uygulamaya ham dosya olarak eklenir
+ve FileSystem.OpenAppPackageFileAsync("dosya.adi") ile okunur.

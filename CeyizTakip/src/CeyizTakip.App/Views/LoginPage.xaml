@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CeyizTakip.App.ViewModels"
+             xmlns:s="clr-namespace:CeyizTakip.App.Resources.Strings"
+             x:Class="CeyizTakip.App.Views.LoginPage"
+             x:DataType="vm:LoginViewModel">
+    <ScrollView>
+        <VerticalStackLayout Padding="28,64,28,28" Spacing="14" MaximumWidthRequest="480">
+            <Label Text="{x:Static s:Strings.AppName}" Style="{StaticResource Title}" />
+            <Label Text="{Binding Title}" Style="{StaticResource Header}" Margin="0,8,0,8" />
+
+            <Entry Placeholder="{x:Static s:Strings.DisplayName}" Text="{Binding DisplayName}"
+                   IsVisible="{Binding IsRegisterMode}" />
+            <Entry Placeholder="{x:Static s:Strings.Email}" Text="{Binding Email}"
+                   Keyboard="Email" IsSpellCheckEnabled="False" IsTextPredictionEnabled="False" />
+            <Entry Placeholder="{x:Static s:Strings.Password}" Text="{Binding Password}"
+                   IsPassword="True" ReturnCommand="{Binding SubmitCommand}" />
+
+            <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorText}" />
+            <Label Text="{Binding InfoMessage}" IsVisible="{Binding HasInfo}" Style="{StaticResource Muted}" />
+
+            <Button Text="{Binding SubmitText}" Command="{Binding SubmitCommand}" IsEnabled="{Binding IsNotBusy}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Button Text="{Binding SwitchText}" Command="{Binding ToggleModeCommand}" Style="{StaticResource LinkButton}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

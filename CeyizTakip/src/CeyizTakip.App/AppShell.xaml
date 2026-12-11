@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:CeyizTakip.App.Views"
+       xmlns:s="clr-namespace:CeyizTakip.App.Resources.Strings"
+       x:Class="CeyizTakip.App.AppShell"
+       Title="{x:Static s:Strings.AppName}"
+       Shell.FlyoutBehavior="Disabled">
+
+    <!-- Açılış: oturumu kontrol eder ve aşağıdaki ekranlardan birine yönlendirir -->
+    <ShellContent Route="startup" Shell.NavBarIsVisible="False"
+                  ContentTemplate="{DataTemplate views:StartupPage}" />
+
+    <ShellContent Route="login" Shell.NavBarIsVisible="False"
+                  ContentTemplate="{DataTemplate views:LoginPage}" />
+
+    <ShellContent Route="pairing" Shell.NavBarIsVisible="False"
+                  ContentTemplate="{DataTemplate views:PairingPage}" />
+
+    <!-- Giriş ve eşleşmeden sonraki ana uygulama: alt menü -->
+    <TabBar Route="main">
+        <ShellContent Title="{x:Static s:Strings.TabHome}" Route="home"
+                      ContentTemplate="{DataTemplate views:HomePage}" />
+        <ShellContent Title="{x:Static s:Strings.TabLists}" Route="lists"
+                      ContentTemplate="{DataTemplate views:ListsPage}" />
+        <ShellContent Title="{x:Static s:Strings.TabBudget}" Route="budget"
+                      ContentTemplate="{DataTemplate views:BudgetPage}" />
+        <ShellContent Title="{x:Static s:Strings.TabSettings}" Route="settings"
+                      ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </TabBar>
+</Shell>

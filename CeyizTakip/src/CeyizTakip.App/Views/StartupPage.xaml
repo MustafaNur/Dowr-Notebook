@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CeyizTakip.App.ViewModels"
+             xmlns:s="clr-namespace:CeyizTakip.App.Resources.Strings"
+             x:Class="CeyizTakip.App.Views.StartupPage"
+             x:DataType="vm:StartupViewModel">
+    <VerticalStackLayout VerticalOptions="Center" Padding="32" Spacing="16">
+        <Label Text="{x:Static s:Strings.AppName}" Style="{StaticResource Title}" HorizontalOptions="Center" />
+        <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+        <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}"
+               Style="{StaticResource ErrorText}" HorizontalTextAlignment="Center" />
+        <Button Text="{x:Static s:Strings.Retry}" Command="{Binding StartCommand}" IsVisible="{Binding HasError}" />
+    </VerticalStackLayout>
+</ContentPage>

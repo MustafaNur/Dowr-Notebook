@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Hazır çeyiz listesi derlemenin içine gömülür -->
+    <EmbeddedResource Include="Templates\ceyiz-template.json" LogicalName="CeyizTakip.Core.Templates.ceyiz-template.json" />
+  </ItemGroup>
+
+</Project>
