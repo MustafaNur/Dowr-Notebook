@@ -20,13 +20,24 @@ public static class ErrorMessages
         _ => Strings.UnknownError
     };
 
-    private static string FromAuth(GotrueException ex) => ex.Reason switch
+    private static string FromAuth(GotrueException ex)
     {
-        AuthReason.UserBadLogin or AuthReason.UserBadPassword => Strings.InvalidCredentials,
-        AuthReason.UserEmailNotConfirmed => Strings.EmailNotConfirmed,
-        AuthReason.Offline => Strings.NetworkError,
-        _ => Strings.UnknownError
-    };
+        // Kayıtta zayıf şifre de "şifre hatası" nedenine düşer; önce Supabase'in hata koduna bakılır.
+        if (ex.ErrorCode == "weak_password")
+            return Strings.PasswordTooShort;
+
+        return ex.Reason switch
+        {
+            AuthReason.UserBadLogin or AuthReason.UserBadPassword => Strings.InvalidCredentials,
+            AuthReason.UserEmailNotConfirmed => Strings.EmailNotConfirmed,
+            // Ör. test.com gibi gerçek olmayan alan adları Supabase tarafından reddedilir.
+            AuthReason.UserBadEmailAddress => Strings.EmailAddressInvalid,
+            AuthReason.UserAlreadyRegistered => Strings.EmailAlreadyRegistered,
+            AuthReason.UserTooManyRequests => Strings.TooManyRequests,
+            AuthReason.Offline or AuthReason.NetworkError or AuthReason.CloudflareNetworkError => Strings.NetworkError,
+            _ => Strings.UnknownError
+        };
+    }
 
     /// <summary>
     /// SQL fonksiyonlarımız (create_couple, join_couple) Türkçe "raise exception" mesajı döner;

@@ -33,6 +33,9 @@ public static class Strings
     public const string CheckEmailToConfirm = "Kayıt tamam. E-postanıza gelen bağlantıyla hesabınızı onaylayıp giriş yapın.";
     public const string InvalidCredentials = "E-posta veya şifre hatalı.";
     public const string EmailNotConfirmed = "E-posta adresiniz henüz onaylanmamış.";
+    public const string EmailAddressInvalid = "Bu e-posta adresi kabul edilmedi. Gerçek, kullandığınız bir e-posta adresi yazın.";
+    public const string EmailAlreadyRegistered = "Bu e-postayla zaten bir hesap var. Giriş yapmayı deneyin.";
+    public const string TooManyRequests = "Çok fazla deneme yapıldı. Birkaç dakika bekleyip tekrar deneyin.";
 
     // Eşleşme
     public const string PairingTitle = "Çeyizinizi bağlayın";
