@@ -12,7 +12,7 @@
             <VerticalStackLayout Spacing="6">
                 <Label Text="{Binding CoupleName}" Style="{StaticResource Header}" />
                 <Label Text="{x:Static s:Strings.InviteCodeLabel}" Style="{StaticResource Muted}" />
-                <Label Text="{Binding InviteCode}" FontSize="28" FontAttributes="Bold" CharacterSpacing="6"
+                <Label Text="{Binding InviteCode}" FontSize="28" FontFamily="SansBold" CharacterSpacing="6"
                        TextColor="{toolkit:AppThemeResource PrimaryDark}" />
                 <Label Text="{x:Static s:Strings.InviteCodeHint}" Style="{StaticResource Muted}" />
             </VerticalStackLayout>

@@ -14,7 +14,19 @@ public static class MauiProgram
         var builder = MauiApp.CreateBuilder();
         builder
             .UseMauiApp<App>()
-            .UseMauiCommunityToolkit();
+            .UseMauiCommunityToolkit()
+            .ConfigureFonts(fonts =>
+            {
+                // Başlıklar: Cormorant Garamond (serif). Gövde: DM Sans.
+                // Her kalınlık ayrı adla kayıtlı; stillerde FontAttributes="Bold" yerine bu adlar kullanılır.
+                fonts.AddFont("CormorantGaramond-Medium.ttf", "SerifMedium");
+                fonts.AddFont("CormorantGaramond-SemiBold.ttf", "SerifSemiBold");
+                fonts.AddFont("CormorantGaramond-Bold.ttf", "SerifBold");
+                fonts.AddFont("DMSans-Regular.ttf", "Sans");
+                fonts.AddFont("DMSans-Medium.ttf", "SansMedium");
+                fonts.AddFont("DMSans-SemiBold.ttf", "SansSemiBold");
+                fonts.AddFont("DMSans-Bold.ttf", "SansBold");
+            });
 
 #if DEBUG
         builder.Logging.AddDebug();

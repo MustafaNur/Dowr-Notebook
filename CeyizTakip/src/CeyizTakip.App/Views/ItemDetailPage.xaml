@@ -21,7 +21,7 @@
 
                     <Label Text="{x:Static s:Strings.Quantity}" Style="{StaticResource Muted}" Margin="0,6,0,0" />
                     <HorizontalStackLayout Spacing="16">
-                        <Label Text="{Binding QuantityText}" FontSize="20" FontAttributes="Bold"
+                        <Label Text="{Binding QuantityText}" FontSize="20" FontFamily="SansBold"
                                VerticalOptions="Center" MinimumWidthRequest="32" />
                         <Stepper Value="{Binding Quantity}" Minimum="1" Maximum="999" Increment="1" VerticalOptions="Center" />
                     </HorizontalStackLayout>
@@ -34,7 +34,7 @@
                     <Entry Text="{Binding EstimatedPriceText}" Placeholder="{x:Static s:Strings.PricePlaceholder}" Keyboard="Numeric" />
 
                     <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
-                        <Label Text="{x:Static s:Strings.IsBought}" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Label Text="{x:Static s:Strings.IsBought}" FontFamily="SansSemiBold" VerticalOptions="Center" />
                         <Switch Grid.Column="1" IsToggled="{Binding IsBought}" />
                     </Grid>
 

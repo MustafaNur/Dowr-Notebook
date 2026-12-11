@@ -82,13 +82,13 @@
                                     </HorizontalStackLayout>
                                     <HorizontalStackLayout Spacing="8">
                                         <Label Text="{x:Static s:Strings.PriorityHighBadge}" IsVisible="{Binding IsHighPriority}"
-                                               TextColor="{toolkit:AppThemeResource Primary}" FontSize="12" FontAttributes="Bold" />
+                                               TextColor="{toolkit:AppThemeResource Primary}" FontSize="12" FontFamily="SansSemiBold" />
                                         <Label Text="{Binding NeededByText}" IsVisible="{Binding HasNeededBy}"
                                                Style="{StaticResource Muted}" FontSize="12" />
                                     </HorizontalStackLayout>
                                 </VerticalStackLayout>
 
-                                <Label Grid.Column="1" Text="{Binding PriceText}" VerticalOptions="Center" FontAttributes="Bold" />
+                                <Label Grid.Column="1" Text="{Binding PriceText}" VerticalOptions="Center" FontFamily="SansSemiBold" />
                             </Grid>
                         </Grid>
                     </DataTemplate>

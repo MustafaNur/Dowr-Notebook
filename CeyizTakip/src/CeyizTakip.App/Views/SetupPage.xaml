@@ -33,7 +33,7 @@
                 </VerticalStackLayout>
 
                 <Grid ColumnDefinitions="*,Auto,Auto">
-                    <Label Text="{Binding SelectedCountText}" VerticalOptions="Center" FontAttributes="Bold" />
+                    <Label Text="{Binding SelectedCountText}" VerticalOptions="Center" FontFamily="SansSemiBold" />
                     <Button Grid.Column="1" Text="{x:Static s:Strings.SelectAll}"
                             Command="{Binding SelectAllCommand}" Style="{StaticResource LinkButton}" />
                     <Button Grid.Column="2" Text="{x:Static s:Strings.SelectNone}"
