@@ -1,8 +1,12 @@
+using CeyizTakip.App.Data.Local;
 using Supabase.Gotrue;
 
 namespace CeyizTakip.App.Services;
 
-public sealed class AuthService(Supabase.Client client, SecureStorageSessionHandler sessionHandler) : IAuthService
+public sealed class AuthService(
+    Supabase.Client client,
+    SecureStorageSessionHandler sessionHandler,
+    LocalDatabase local) : IAuthService
 {
     private bool _initialized;
 
@@ -40,6 +44,9 @@ public sealed class AuthService(Supabase.Client client, SecureStorageSessionHand
 
     public async Task SignOutAsync()
     {
+        // Önce yerel kopya silinir: sonra bu telefonda başka biri giriş yaparsa eski listeyi görmesin.
+        // (Gönderilmemiş değişiklikler de silinir; çıkış bunu kabul etmek demektir.)
+        await local.ClearAsync();
         await client.Auth.SignOut();
     }
 }

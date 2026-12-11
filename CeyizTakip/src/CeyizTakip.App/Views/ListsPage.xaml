@@ -1,12 +1,98 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CeyizTakip.App.ViewModels"
              xmlns:s="clr-namespace:CeyizTakip.App.Resources.Strings"
              x:Class="CeyizTakip.App.Views.ListsPage"
+             x:DataType="vm:ListsViewModel"
              Title="{x:Static s:Strings.TabLists}">
-    <!-- İskelet: içerik yol haritasının 3. adımında eklenecek -->
-    <VerticalStackLayout Padding="24" Spacing="8" VerticalOptions="Center">
-        <Label Text="{x:Static s:Strings.TabLists}" Style="{StaticResource Header}" HorizontalOptions="Center" />
-        <Label Text="{x:Static s:Strings.ComingSoon}" Style="{StaticResource Muted}" HorizontalTextAlignment="Center" />
-    </VerticalStackLayout>
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="{x:Static s:Strings.AddItem}" Command="{Binding AddItemCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- Sekmeler: tek dokunuşla alınacaklar / alınanlar -->
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Padding="16,12,16,4">
+            <Button Text="{Binding ToBuyTabText}" Command="{Binding SelectToBuyCommand}" Style="{StaticResource TabButton}">
+                <Button.Triggers>
+                    <DataTrigger TargetType="Button" Binding="{Binding ShowToBuy}" Value="True">
+                        <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                        <Setter Property="TextColor" Value="White" />
+                    </DataTrigger>
+                </Button.Triggers>
+            </Button>
+            <Button Grid.Column="1" Text="{Binding BoughtTabText}" Command="{Binding SelectBoughtCommand}" Style="{StaticResource TabButton}">
+                <Button.Triggers>
+                    <DataTrigger TargetType="Button" Binding="{Binding ShowBought}" Value="True">
+                        <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                        <Setter Property="TextColor" Value="White" />
+                    </DataTrigger>
+                </Button.Triggers>
+            </Button>
+        </Grid>
+
+        <Label Grid.Row="1" Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}"
+               Style="{StaticResource ErrorText}" Padding="16,4" />
+
+        <!-- Aşağı çekince sunucuyla eşitler -->
+        <RefreshView Grid.Row="2" IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}">
+            <CollectionView ItemsSource="{Binding Groups}" IsGrouped="True" SelectionMode="None">
+
+                <CollectionView.EmptyView>
+                    <Label Text="{Binding EmptyText}" Style="{StaticResource Muted}"
+                           HorizontalTextAlignment="Center" Padding="32,48" />
+                </CollectionView.EmptyView>
+
+                <CollectionView.GroupHeaderTemplate>
+                    <DataTemplate x:DataType="vm:ItemGroup">
+                        <Label Text="{Binding Title}" Style="{StaticResource Header}" Padding="16,16,16,4" />
+                    </DataTemplate>
+                </CollectionView.GroupHeaderTemplate>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ItemRow">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" Padding="16,6" MinimumHeightRequest="56">
+
+                            <!-- Tek dokunuşla durum değiştir -->
+                            <Button Text="{Binding CheckMark}" Style="{StaticResource CheckButton}" VerticalOptions="Center"
+                                    Command="{Binding ToggleStatusCommand, Source={RelativeSource AncestorType={x:Type vm:ListsViewModel}}, x:DataType=vm:ListsViewModel}"
+                                    CommandParameter="{Binding .}">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding IsBought}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+
+                            <!-- Satırın geri kalanına dokununca detay açılır -->
+                            <Grid Grid.Column="1" ColumnDefinitions="*,Auto" ColumnSpacing="8" BackgroundColor="Transparent">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding OpenItemCommand, Source={RelativeSource AncestorType={x:Type vm:ListsViewModel}}, x:DataType=vm:ListsViewModel}"
+                                        CommandParameter="{Binding .}" />
+                                </Grid.GestureRecognizers>
+
+                                <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                                    <HorizontalStackLayout Spacing="6">
+                                        <Label Text="{Binding Name}" />
+                                        <Label Text="{Binding QuantityText}" Style="{StaticResource Muted}" />
+                                    </HorizontalStackLayout>
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Label Text="{x:Static s:Strings.PriorityHighBadge}" IsVisible="{Binding IsHighPriority}"
+                                               TextColor="{StaticResource Primary}" FontSize="12" FontAttributes="Bold" />
+                                        <Label Text="{Binding NeededByText}" IsVisible="{Binding HasNeededBy}"
+                                               Style="{StaticResource Muted}" FontSize="12" />
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+
+                                <Label Grid.Column="1" Text="{Binding PriceText}" VerticalOptions="Center" FontAttributes="Bold" />
+                            </Grid>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
 </ContentPage>

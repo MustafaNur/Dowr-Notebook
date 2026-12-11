@@ -63,6 +63,43 @@ public static class Strings
     public const string CoupleNotFound = "Çeyiz bulunamadı. Lütfen tekrar giriş yapın.";
     public const string PriorityHighBadge = "Öncelikli";
 
+    // Listeler
+    public const string ToBuyTabFormat = "Alınacaklar ({0})";
+    public const string BoughtTabFormat = "Alınanlar ({0})";
+    public const string AddItem = "Ekle";
+    public const string Uncategorized = "Diğer";
+    public const string EmptyToBuy = "Alınacak ürün kalmadı. Yeni ürün eklemek için \"Ekle\"ye dokunun.";
+    public const string EmptyBought = "Henüz alınan ürün yok. Bir ürünü aldığınızda yanındaki daireye dokunun.";
+    public const string NeededByFormat = "Son tarih: {0}";
+    public const string SyncFailed = "Eşitlenemedi. Değişiklikleriniz telefonda saklandı, bağlantı gelince gönderilecek.";
+
+    // Ürün detayı
+    public const string NewItemTitle = "Yeni ürün";
+    public const string EditItemTitle = "Ürünü düzenle";
+    public const string ItemName = "Ürün adı";
+    public const string Category = "Kategori";
+    public const string Quantity = "Adet";
+    public const string EstimatedPrice = "Tahmini birim fiyat (₺)";
+    public const string ActualPrice = "Ödenen birim fiyat (₺)";
+    public const string PricePlaceholder = "ör. 1.250";
+    public const string IsBought = "Alındı";
+    public const string Priority = "Öncelik";
+    public const string PriorityHigh = "Yüksek";
+    public const string PriorityNormal = "Normal";
+    public const string PriorityLow = "Düşük";
+    public const string HasNeededBy = "Son tarih belirle";
+    public const string NeededBy = "En geç ne zaman alınmalı";
+    public const string Note = "Not";
+    public const string Save = "Kaydet";
+    public const string Delete = "Sil";
+    public const string Cancel = "Vazgeç";
+    public const string DeleteItemTitle = "Ürünü sil";
+    public const string DeleteItemMessage = "\"{0}\" listeden silinsin mi?";
+    public const string ItemNameRequired = "Ürün adını yazın.";
+    public const string QuantityInvalid = "Adet en az 1 olmalı.";
+    public const string PriceInvalid = "Fiyatı rakamla yazın (ör. 1.250 veya 1.250,50).";
+    public const string ItemNotFound = "Ürün bulunamadı; silinmiş olabilir.";
+
     // Ayarlar
     public const string InviteCodeLabel = "Davet kodu";
     public const string InviteCodeHint = "Eşiniz bu kodla çeyize katılabilir.";

@@ -1,4 +1,6 @@
 using System.Globalization;
+using CeyizTakip.App.Data;
+using CeyizTakip.App.Data.Local;
 using CeyizTakip.App.Data.Remote;
 using CeyizTakip.App.Resources.Strings;
 using CeyizTakip.Core.Models;
@@ -6,16 +8,24 @@ using CeyizTakip.Core.Models;
 namespace CeyizTakip.App.Services;
 
 /// <summary>
-/// Çeyiz oluşturma ve davet koduyla katılma. Yazma işleri doğrudan tabloya değil,
-/// sunucudaki create_couple / join_couple fonksiyonlarına yapılır (kurallar orada).
+/// Çeyiz oluşturma, davet koduyla katılma ve kurulum. Yazma işleri doğrudan tabloya değil,
+/// sunucudaki create_couple / join_couple / complete_setup fonksiyonlarına yapılır (kurallar orada).
+/// Sunucudan gelen çeyiz cihaza da kaydedilir; ekranlar çevrimdışıyken oradan okur.
 /// </summary>
-public sealed class CoupleService(Supabase.Client client) : ICoupleService
+public sealed class CoupleService(Supabase.Client client, LocalDatabase local) : ICoupleService
 {
     public async Task<Couple?> GetMyCoupleAsync()
     {
         // RLS sayesinde yalnızca kullanıcının üyesi olduğu çeyiz döner.
         var response = await client.From<CoupleRecord>().Limit(1).Get();
-        return response.Model?.ToModel();
+        return await CacheAsync(response.Model);
+    }
+
+    public async Task<Couple?> GetCachedCoupleAsync()
+    {
+        var db = await local.GetAsync();
+        var row = await db.Table<LocalCouple>().FirstOrDefaultAsync();
+        return row is null ? null : Mappers.ToModel(row);
     }
 
     public async Task<Couple> CreateCoupleAsync(string name)
@@ -24,7 +34,7 @@ public sealed class CoupleService(Supabase.Client client) : ICoupleService
         {
             ["p_name"] = name.Trim()
         });
-        return record?.ToModel() ?? throw new AppException(Strings.UnknownError);
+        return await CacheAsync(record) ?? throw new AppException(Strings.UnknownError);
     }
 
     public async Task<Couple> JoinCoupleAsync(string inviteCode)
@@ -37,7 +47,7 @@ public sealed class CoupleService(Supabase.Client client) : ICoupleService
         {
             ["code"] = code
         });
-        return record?.ToModel() ?? throw new AppException(Strings.UnknownError);
+        return await CacheAsync(record) ?? throw new AppException(Strings.UnknownError);
     }
 
     public async Task<Couple> CompleteSetupAsync(Guid coupleId, DateOnly weddingDate, decimal totalBudget,
@@ -69,6 +79,22 @@ public sealed class CoupleService(Supabase.Client client) : ICoupleService
             ["p_categories"] = categoryRows,
             ["p_items"] = itemRows
         });
-        return record?.ToModel() ?? throw new AppException(Strings.UnknownError);
+        return await CacheAsync(record) ?? throw new AppException(Strings.UnknownError);
+    }
+
+    /// <summary>Sunucudan gelen çeyizi cihaza yazar (tek satır tutulur).</summary>
+    private async Task<Couple?> CacheAsync(CoupleRecord? record)
+    {
+        if (record is null)
+            return null;
+
+        var couple = record.ToModel();
+        var db = await local.GetAsync();
+        await db.RunInTransactionAsync(tran =>
+        {
+            tran.DeleteAll<LocalCouple>();
+            tran.Insert(Mappers.ToLocal(couple));
+        });
+        return couple;
     }
 }

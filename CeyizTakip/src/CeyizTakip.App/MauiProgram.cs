@@ -1,3 +1,4 @@
+using CeyizTakip.App.Data.Local;
 using CeyizTakip.App.Services;
 using CeyizTakip.App.ViewModels;
 using CeyizTakip.App.Views;
@@ -42,8 +43,11 @@ public static class MauiProgram
                 SessionHandler = sp.GetRequiredService<SecureStorageSessionHandler>()
             }));
 
+        services.AddSingleton<LocalDatabase>();
         services.AddSingleton<IAuthService, AuthService>();
         services.AddSingleton<ICoupleService, CoupleService>();
+        services.AddSingleton<IItemService, ItemService>();
+        services.AddSingleton<IDialogService, DialogService>();
         services.AddSingleton<INavigationService, NavigationService>();
     }
 
@@ -62,6 +66,9 @@ public static class MauiProgram
 
         services.AddTransient<HomePage>();
         services.AddTransient<ListsPage>();
+        services.AddTransient<ListsViewModel>();
+        services.AddTransient<ItemDetailPage>();
+        services.AddTransient<ItemDetailViewModel>();
         services.AddTransient<BudgetPage>();
         services.AddTransient<SettingsPage>();
         services.AddTransient<SettingsViewModel>();

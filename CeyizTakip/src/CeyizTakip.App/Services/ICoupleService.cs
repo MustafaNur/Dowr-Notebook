@@ -7,6 +7,9 @@ public interface ICoupleService
     /// <summary>Kullanıcının üyesi olduğu çeyiz; yoksa null (eşleşme ekranına gidilir).</summary>
     Task<Couple?> GetMyCoupleAsync();
 
+    /// <summary>Cihazda kayıtlı son çeyiz (sunucuya gitmez, çevrimdışı çalışır).</summary>
+    Task<Couple?> GetCachedCoupleAsync();
+
     /// <summary>Yeni çeyiz oluşturur; kullanıcı 'owner' olur ve davet kodu üretilir.</summary>
     Task<Couple> CreateCoupleAsync(string name);
 
