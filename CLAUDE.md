@@ -150,6 +150,11 @@ dotnet test tests/CeyizTakip.Core.Tests
 2. `src/CeyizTakip.App/appsettings.example.json` dosyasını aynı klasöre `appsettings.json` adıyla kopyala.
 3. Supabase panelindeki **Project URL** ve **Publishable key** değerlerini yaz. (`secret` / `service_role` anahtarını asla yazma.)
 
+## 11.0 MAUI skill'leri
+
+- MAUI işlerinde `.claude/skills/` altındaki resmî `dotnet/skills` skill'leri uygulanır: `maui-theming` (açık/koyu tema), `maui-data-binding`, `maui-collectionview`, `maui-shell-navigation`, `maui-dependency-injection`, `maui-app-lifecycle`, `maui-safe-area`, `dotnet-maui-doctor` (ortam sorunları; kurulum komutlarını kullanıcıya sormadan çalıştırma).
+- Kaynak ve lisans: `.claude/skills/KAYNAK.md`.
+
 ## 11.1 Supabase kuralları
 
 - Supabase işlerinde `supabase` ve `supabase-postgres-best-practices` skill'leri uygulanır.
