@@ -1,0 +1,502 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "Beyaz Eşya",
+      "icon": "🧊",
+      "sortOrder": 0,
+      "items": [
+        {
+          "name": "Buzdolabı",
+          "quantity": 1,
+          "priority": "high"
+        },
+        {
+          "name": "Çamaşır makinesi",
+          "quantity": 1,
+          "priority": "high"
+        },
+        {
+          "name": "Bulaşık makinesi",
+          "quantity": 1,
+          "priority": "high"
+        },
+        {
+          "name": "Fırın / ankastre set",
+          "quantity": 1,
+          "priority": "high"
+        },
+        {
+          "name": "Kurutma makinesi",
+          "quantity": 1,
+          "priority": "low"
+        },
+        {
+          "name": "Derin dondurucu",
+          "quantity": 1,
+          "priority": "low"
+        }
+      ]
+    },
+    {
+      "name": "Küçük Ev Aletleri",
+      "icon": "🔌",
+      "sortOrder": 1,
+      "items": [
+        {
+          "name": "Elektrikli süpürge",
+          "quantity": 1,
+          "priority": "high"
+        },
+        {
+          "name": "Ütü",
+          "quantity": 1,
+          "priority": "high"
+        },
+        {
+          "name": "Ütü masası",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Çay makinesi / çaydanlık",
+          "quantity": 1,
+          "priority": "high"
+        },
+        {
+          "name": "Türk kahvesi makinesi",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Su ısıtıcı (kettle)",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Tost makinesi",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Airfryer",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Blender / el blenderı",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Mikser",
+          "quantity": 1,
+          "priority": "low"
+        },
+        {
+          "name": "Doğrayıcı / rondo",
+          "quantity": 1,
+          "priority": "low"
+        },
+        {
+          "name": "Mikrodalga fırın",
+          "quantity": 1,
+          "priority": "low"
+        },
+        {
+          "name": "Saç kurutma makinesi",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Filtre kahve makinesi",
+          "quantity": 1,
+          "priority": "low"
+        }
+      ]
+    },
+    {
+      "name": "Elektronik",
+      "icon": "📺",
+      "sortOrder": 2,
+      "items": [
+        {
+          "name": "Televizyon",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Wi-Fi modem",
+          "quantity": 1,
+          "priority": "normal"
+        }
+      ]
+    },
+    {
+      "name": "Mutfak Gereçleri",
+      "icon": "🍳",
+      "sortOrder": 3,
+      "items": [
+        {
+          "name": "Tencere seti",
+          "quantity": 1,
+          "priority": "high"
+        },
+        {
+          "name": "Tava seti",
+          "quantity": 1,
+          "priority": "high"
+        },
+        {
+          "name": "Düdüklü tencere",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Çatal-kaşık-bıçak takımı",
+          "quantity": 1,
+          "priority": "high"
+        },
+        {
+          "name": "Bıçak seti",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Kesme tahtası",
+          "quantity": 2,
+          "priority": "normal"
+        },
+        {
+          "name": "Saklama kabı seti",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Fırın kapları",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Süzgeç ve rende seti",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Kepçe-spatula seti",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Cezve",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Baharatlık",
+          "quantity": 1,
+          "priority": "low"
+        },
+        {
+          "name": "Ekmek kutusu",
+          "quantity": 1,
+          "priority": "low"
+        }
+      ]
+    },
+    {
+      "name": "Sofra ve Servis",
+      "icon": "🍽️",
+      "sortOrder": 4,
+      "items": [
+        {
+          "name": "Yemek takımı",
+          "quantity": 1,
+          "priority": "high"
+        },
+        {
+          "name": "Kahvaltı takımı",
+          "quantity": 1,
+          "priority": "high"
+        },
+        {
+          "name": "Çay takımı (bardak + tabak)",
+          "quantity": 1,
+          "priority": "high"
+        },
+        {
+          "name": "Kahve fincan takımı",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Su bardağı seti",
+          "quantity": 1,
+          "priority": "high"
+        },
+        {
+          "name": "Kupa seti",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Servis tabakları",
+          "quantity": 1,
+          "priority": "low"
+        },
+        {
+          "name": "Sürahi",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Tuzluk-biberlik",
+          "quantity": 1,
+          "priority": "low"
+        },
+        {
+          "name": "Masa örtüsü",
+          "quantity": 2,
+          "priority": "normal"
+        },
+        {
+          "name": "Amerikan servis",
+          "quantity": 1,
+          "priority": "low"
+        }
+      ]
+    },
+    {
+      "name": "Yatak Odası",
+      "icon": "🛏️",
+      "sortOrder": 5,
+      "items": [
+        {
+          "name": "Yatak",
+          "quantity": 1,
+          "priority": "high"
+        },
+        {
+          "name": "Baza veya karyola",
+          "quantity": 1,
+          "priority": "high"
+        },
+        {
+          "name": "Gardırop",
+          "quantity": 1,
+          "priority": "high"
+        },
+        {
+          "name": "Komodin",
+          "quantity": 2,
+          "priority": "normal"
+        },
+        {
+          "name": "Şifonyer / makyaj masası",
+          "quantity": 1,
+          "priority": "low"
+        }
+      ]
+    },
+    {
+      "name": "Salon / Oturma Odası",
+      "icon": "🛋️",
+      "sortOrder": 6,
+      "items": [
+        {
+          "name": "Koltuk takımı",
+          "quantity": 1,
+          "priority": "high"
+        },
+        {
+          "name": "Orta sehpa",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Zigon sehpa",
+          "quantity": 1,
+          "priority": "low"
+        },
+        {
+          "name": "TV ünitesi",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Halı",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Perde (tül + fon)",
+          "quantity": 1,
+          "priority": "high"
+        },
+        {
+          "name": "Yemek masası ve sandalyeler",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Vitrin / konsol",
+          "quantity": 1,
+          "priority": "low"
+        }
+      ]
+    },
+    {
+      "name": "Ev Tekstili",
+      "icon": "🧵",
+      "sortOrder": 7,
+      "items": [
+        {
+          "name": "Nevresim takımı",
+          "quantity": 3,
+          "priority": "high"
+        },
+        {
+          "name": "Yastık",
+          "quantity": 4,
+          "priority": "high"
+        },
+        {
+          "name": "Yorgan",
+          "quantity": 2,
+          "priority": "high"
+        },
+        {
+          "name": "Battaniye",
+          "quantity": 2,
+          "priority": "normal"
+        },
+        {
+          "name": "Yatak örtüsü / pike",
+          "quantity": 2,
+          "priority": "normal"
+        },
+        {
+          "name": "Alez (yatak koruyucu)",
+          "quantity": 2,
+          "priority": "normal"
+        },
+        {
+          "name": "Kırlent",
+          "quantity": 4,
+          "priority": "low"
+        },
+        {
+          "name": "Koltuk şalı",
+          "quantity": 2,
+          "priority": "low"
+        }
+      ]
+    },
+    {
+      "name": "Banyo",
+      "icon": "🛁",
+      "sortOrder": 8,
+      "items": [
+        {
+          "name": "Havlu seti",
+          "quantity": 2,
+          "priority": "high"
+        },
+        {
+          "name": "Bornoz seti",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Banyo paspası",
+          "quantity": 2,
+          "priority": "normal"
+        },
+        {
+          "name": "Banyo aksesuar seti",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Kirli sepeti",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Duş perdesi",
+          "quantity": 1,
+          "priority": "low"
+        }
+      ]
+    },
+    {
+      "name": "Temizlik",
+      "icon": "🧹",
+      "sortOrder": 9,
+      "items": [
+        {
+          "name": "Mop / paspas kovası",
+          "quantity": 1,
+          "priority": "high"
+        },
+        {
+          "name": "Faraş ve süpürge",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Çamaşır kurutmalık",
+          "quantity": 1,
+          "priority": "high"
+        },
+        {
+          "name": "Çöp kovası",
+          "quantity": 2,
+          "priority": "normal"
+        },
+        {
+          "name": "Merdiven tabure",
+          "quantity": 1,
+          "priority": "low"
+        }
+      ]
+    },
+    {
+      "name": "Dekorasyon ve Aydınlatma",
+      "icon": "💡",
+      "sortOrder": 10,
+      "items": [
+        {
+          "name": "Avize / tavan lambası",
+          "quantity": 3,
+          "priority": "normal"
+        },
+        {
+          "name": "Lambader",
+          "quantity": 1,
+          "priority": "low"
+        },
+        {
+          "name": "Ayna",
+          "quantity": 1,
+          "priority": "normal"
+        },
+        {
+          "name": "Duvar saati",
+          "quantity": 1,
+          "priority": "low"
+        },
+        {
+          "name": "Çerçeve seti",
+          "quantity": 1,
+          "priority": "low"
+        },
+        {
+          "name": "Vazo",
+          "quantity": 1,
+          "priority": "low"
+        }
+      ]
+    }
+  ]
+}

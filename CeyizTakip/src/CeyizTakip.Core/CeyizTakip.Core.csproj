@@ -6,5 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- Hazır çeyiz listesi derlemenin içine gömülür -->
+    <EmbeddedResource Include="Templates\ceyiz-template.json" LogicalName="CeyizTakip.Core.Templates.ceyiz-template.json" />
+  </ItemGroup>
 
 </Project>
