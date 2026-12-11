@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Çeyiz Takip — Tasarım önerisi</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
+<style>
+:root{--p:#A8476A;--pd:#7E3350;--pt:#F6E6EC;--a:#D9A441;--bg:#F3ECE9;--s:#fff;--t:#2B2124;--t2:#76676C;--b:#EADFE2;--r:#B03A3A;--rt:#FBE9E9}
+*{box-sizing:border-box}
+body{margin:0;padding:32px;background:var(--bg);font-family:"Segoe UI",Roboto,sans-serif;color:var(--t)}
+h1{margin:0 0 4px;font-size:22px;font-weight:600;color:var(--pd)}
+.sub{margin:0 0 24px;color:var(--t2);font-size:14px}
+.wrap{display:flex;gap:28px}
+.cap{text-align:center;font-size:14px;color:var(--t2);margin:0 0 10px;font-weight:600}
+.ph{width:300px;height:620px;border-radius:36px;background:var(--s);border:8px solid #2B2124;overflow:hidden;display:flex;flex-direction:column;position:relative;font-size:14px}
+.status{display:flex;justify-content:space-between;padding:8px 18px 2px;font-size:11px;color:var(--t2)}
+.bar{display:flex;justify-content:space-around;border-top:1px solid var(--b);padding:8px 0 12px;font-size:11px;color:var(--t2);background:var(--s)}
+.bar div{display:flex;flex-direction:column;align-items:center;gap:2px}.bar i{font-size:22px}
+.on{color:var(--p);font-weight:600}
+.chip{font-size:12px;padding:5px 12px;border-radius:999px;border:1px solid var(--b);white-space:nowrap;color:var(--t2)}
+.chipon{background:var(--p);color:#fff;border-color:var(--p)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--b)}
+.ck{width:22px;height:22px;border-radius:50%;border:2px solid var(--p);flex:none}
+.ckd{background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.lbl{font-size:12px;color:var(--t2);margin:0 0 4px}
+.fld{border:1px solid var(--b);border-radius:12px;padding:9px 12px;margin-bottom:12px;background:#FDFBFA}
+.seg{display:flex;background:#F1E9EB;border-radius:12px;padding:3px;font-size:13px}
+.seg div{flex:1;text-align:center;padding:7px;color:var(--t2)}
+.seg .sel{background:var(--s);border-radius:10px;color:var(--t);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sm{font-size:12px;color:var(--t2)}
+.hi{color:var(--r)}
+.note{margin-top:24px;display:grid;grid-template-columns:repeat(3,300px);gap:28px;font-size:13px;color:var(--t2);line-height:1.5}
+.note b{color:var(--t)}
+</style>
+</head>
+<body>
+<h1>Çeyiz Takip — modern tasarım önerisi</h1>
+<p class="sub">Renkler korunuyor (gül kurusu + altın). Daha sade kartlar, simgeli alt menü, tek dokunuşla işlem. Koyu tema da desteklenecek.</p>
+<div class="wrap">
+
+<div><p class="cap">1 · Ana sayfa</p>
+<div class="ph">
+ <div class="status"><span>9:41</span><span><i class="ti ti-wifi"></i> <i class="ti ti-battery-3"></i></span></div>
+ <div style="padding:12px 16px 10px">
+  <div class="sm">Merhaba</div>
+  <div style="font-size:20px;font-weight:600">Ayşe &amp; Can</div>
+ </div>
+ <div style="margin:0 16px;border-radius:20px;padding:16px;background:var(--p);color:#fff">
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:.9"><span>Düğüne kalan</span><i class="ti ti-heart" style="font-size:20px"></i></div>
+  <div style="font-size:40px;font-weight:700;line-height:1.1;margin-top:4px">182 <span style="font-size:18px;font-weight:500">gün</span></div>
+  <div style="font-size:12px;opacity:.9">11 Haziran 2027 · yaklaşık 6 ay</div>
+ </div>
+ <div style="margin:12px 16px 0;border:1px solid var(--b);border-radius:20px;padding:14px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-weight:600">Bütçe</span><span class="sm">₺250.000</span></div>
+  <div style="height:10px;border-radius:5px;background:#F1E9EB;overflow:hidden;display:flex;margin:10px 0 8px"><div style="width:9%;background:var(--p)"></div><div style="width:17%;background:var(--a)"></div></div>
+  <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--t2)">
+   <span><span style="color:var(--p)">●</span> Harcanan<br><b style="color:var(--t);font-size:13px">₺21.999</b></span>
+   <span><span style="color:var(--a)">●</span> Planlanan<br><b style="color:var(--t);font-size:13px">₺41.500</b></span>
+   <span>Kalan<br><b style="color:var(--t);font-size:13px">₺228.001</b></span></div>
+  <div style="margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--pt);color:var(--pd);font-size:12px"><i class="ti ti-target"></i> Aylık hedef: <b>₺38.000</b></div>
+ </div>
+ <div style="display:flex;justify-content:space-between;padding:14px 16px 4px"><span style="font-weight:600">Öne çıkan alınacaklar</span><span style="font-size:12px;color:var(--p)">Tümü</span></div>
+ <div class="row"><span class="ck"></span><span style="flex:1">Bulaşık makinesi</span><span style="font-size:12px" class="hi">31 gün</span></div>
+ <div class="row"><span class="ck"></span><span style="flex:1">Fırın / ankastre set</span><span class="sm">Öncelikli</span></div>
+ <div style="flex:1"></div>
+ <div class="bar"><div class="on"><i class="ti ti-home"></i>Ana sayfa</div><div><i class="ti ti-list-check"></i>Listeler</div><div><i class="ti ti-wallet"></i>Bütçe</div><div><i class="ti ti-settings"></i>Ayarlar</div></div>
+</div></div>
+
+<div><p class="cap">2 · Listeler</p>
+<div class="ph">
+ <div class="status"><span>9:41</span><span><i class="ti ti-wifi"></i> <i class="ti ti-battery-3"></i></span></div>
+ <div style="padding:12px 16px 10px;font-size:20px;font-weight:600">Listeler</div>
+ <div style="margin:0 16px" class="seg"><div class="sel">Alınacaklar · 62</div><div>Alınanlar · 2</div></div>
+ <div style="margin:10px 16px 0;display:flex;align-items:center;gap:8px;border:1px solid var(--b);border-radius:12px;padding:8px 12px;color:var(--t2);background:#FDFBFA"><i class="ti ti-search"></i><span style="font-size:13px">Ürün ara</span></div>
+ <div style="display:flex;gap:6px;padding:10px 16px;overflow:hidden"><span class="chip chipon">Tümü</span><span class="chip">Beyaz eşya</span><span class="chip">Mutfak</span><span class="chip">Tekstil</span></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 16px;background:#FAF5F3"><span style="font-weight:600"><i class="ti ti-chevron-down"></i> Beyaz eşya</span><span class="sm">2/6 · ₺37.000</span></div>
+ <div class="row"><span class="ck"></span><div style="flex:1"><div>Bulaşık makinesi <span class="sm">×2</span></div><div style="font-size:11px" class="hi">● Öncelikli · 11 Ocak</div></div><b style="font-weight:600">₺37.000</b></div>
+ <div class="row"><span class="ck"></span><div style="flex:1"><div>Fırın / ankastre set</div><div style="font-size:11px" class="hi">● Öncelikli</div></div><span class="sm">—</span></div>
+ <div class="row" style="padding:0;overflow:hidden"><div style="display:flex;align-items:center;gap:10px;padding:10px 16px;flex:1;transform:translateX(-70px);background:var(--s);min-width:100%"><span class="ck"></span><span>Kurutma makinesi</span></div><div style="position:absolute;right:8px;width:70px;align-self:stretch;background:var(--r);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;margin-right:-8px"><i class="ti ti-trash" style="font-size:18px"></i>Sil</div></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 16px;background:#FAF5F3"><span style="font-weight:600"><i class="ti ti-chevron-right"></i> Mutfak</span><span class="sm">0/14</span></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 16px;background:#FAF5F3;border-top:1px solid var(--b)"><span style="font-weight:600"><i class="ti ti-chevron-right"></i> Tekstil</span><span class="sm">0/11</span></div>
+ <div style="flex:1"></div>
+ <div style="position:absolute;right:16px;bottom:78px;width:56px;height:56px;border-radius:18px;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(168,71,106,.35)"><i class="ti ti-plus" style="font-size:28px"></i></div>
+ <div class="bar"><div><i class="ti ti-home"></i>Ana sayfa</div><div class="on"><i class="ti ti-list-check"></i>Listeler</div><div><i class="ti ti-wallet"></i>Bütçe</div><div><i class="ti ti-settings"></i>Ayarlar</div></div>
+</div></div>
+
+<div><p class="cap">3 · Ürün detayı</p>
+<div class="ph">
+ <div class="status"><span>9:41</span><span><i class="ti ti-wifi"></i> <i class="ti ti-battery-3"></i></span></div>
+ <div style="padding:10px 16px;display:flex;align-items:center;gap:10px"><i class="ti ti-arrow-left" style="font-size:22px"></i><span style="font-size:17px;font-weight:600;flex:1">Ürünü düzenle</span><i class="ti ti-trash hi" style="font-size:22px"></i></div>
+ <div style="padding:4px 16px 0">
+  <p class="lbl">Ürün adı</p><div class="fld">Bulaşık makinesi</div>
+  <div style="display:flex;gap:10px">
+   <div style="flex:1"><p class="lbl">Kategori</p><div class="fld" style="display:flex;justify-content:space-between">Beyaz eşya<i class="ti ti-chevron-down"></i></div></div>
+   <div><p class="lbl">Adet</p><div class="fld" style="display:flex;gap:12px;align-items:center"><i class="ti ti-minus" style="color:var(--p)"></i><b>2</b><i class="ti ti-plus" style="color:var(--p)"></i></div></div>
+  </div>
+  <p class="lbl">Durum</p>
+  <div class="seg" style="margin-bottom:12px"><div class="sel">Alınacak</div><div>Alındı</div></div>
+  <p class="lbl">Tahmini birim fiyat</p><div class="fld" style="display:flex;justify-content:space-between"><span><span class="sm">₺</span> 18.500</span><span class="sm">Toplam <b style="color:var(--t)">₺37.000</b></span></div>
+  <p class="lbl">Öncelik</p>
+  <div style="display:flex;gap:6px;margin-bottom:12px"><span class="chip chipon">Yüksek</span><span class="chip">Normal</span><span class="chip">Düşük</span></div>
+  <p class="lbl">Son tarih</p><div class="fld" style="display:flex;justify-content:space-between">11 Ocak 2027<i class="ti ti-calendar" style="color:var(--p)"></i></div>
+  <p class="lbl">Not</p><div class="fld sm">Not ekle</div>
+ </div>
+ <div style="flex:1"></div>
+ <div style="margin:0 16px 16px;padding:13px;text-align:center;border-radius:16px;background:var(--p);color:#fff;font-weight:600">Kaydet</div>
+</div></div>
+
+</div>
+<div class="note">
+ <div><b>Ana sayfa:</b> büyük geri sayım kartı, tek çubukta bütçe (harcanan + planlanan), aylık hedef ve tarihi yaklaşan ürünler.</div>
+ <div><b>Listeler:</b> kompakt sekme anahtarı, arama, kategori çipleri, açılır/kapanır kategoriler, sola kaydırınca sil, sağ altta + düğmesi.</div>
+ <div><b>Ürün detayı:</b> kategori ve adet yan yana, durum ve öncelik dokunmalı seçici, canlı toplam tutar, sil sağ üstte.</div>
+</div>
+</body>
+</html>
