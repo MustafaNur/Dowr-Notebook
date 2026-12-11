@@ -6,6 +6,7 @@ public sealed class NavigationService(IAuthService auth, ICoupleService couples)
     public Task GoToPairingAsync() => GoAsync($"//{Routes.Pairing}");
     public Task GoToSetupAsync() => GoAsync($"//{Routes.Setup}");
     public Task GoToMainAsync() => GoAsync($"//{Routes.Main}");
+    public Task GoToListsAsync() => GoAsync($"//{Routes.Main}/{Routes.Lists}");
 
     public Task GoToItemAsync(Guid? id) =>
         GoAsync(id is { } value ? $"{Routes.Item}?id={value}" : Routes.Item);
@@ -41,6 +42,7 @@ public static class Routes
     public const string Pairing = "pairing";
     public const string Setup = "setup";
     public const string Main = "main";
+    public const string Lists = "lists";
 
     /// <summary>Sekmelerin üstüne açılan ürün detayı (AppShell.xaml.cs'te kayıtlı).</summary>
     public const string Item = "item";

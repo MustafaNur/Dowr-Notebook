@@ -77,6 +77,7 @@ public static class MauiProgram
         services.AddTransient<SetupViewModel>();
 
         services.AddTransient<HomePage>();
+        services.AddTransient<HomeViewModel>();
         services.AddTransient<ListsPage>();
         services.AddTransient<ListsViewModel>();
         services.AddTransient<ItemDetailPage>();

@@ -63,6 +63,31 @@ public static class Strings
     public const string CoupleNotFound = "Çeyiz bulunamadı. Lütfen tekrar giriş yapın.";
     public const string PriorityHighBadge = "Öncelikli";
 
+    // Ana sayfa
+    public const string Greeting = "Merhaba,";
+    public const string DaysLeftPrefix = "Düğüne ";
+    public const string DaysLeftFormat = "{0} gün";
+    public const string DaysLeftSuffix = " kaldı";
+    public const string WeddingIsToday = "Bugün düğün günü!";
+    public const string WeddingPassed = "Mutluluklar! Düğün tarihi geçti.";
+    public const string WeddingDateMissing = "Düğün tarihi girilmedi";
+    public const string CompletionHeader = "Çeyiz tamamlanma durumu";
+    public const string CompletionPercentFormat = "%{0}";
+    public const string CompletionDone = "tamamlandı";
+    public const string CompletionCountFormat = "{0} / {1} ürün alındı";
+    public const string BudgetLabel = "Bütçe: ";
+    public const string MonthlyTargetFormat = "Ayda {0}";
+    public const string OverBudgetFormat = "Alınacakların tahmini tutarı kalan bütçeyi {0} aşıyor.";
+    public const string CategoriesHeader = "Kategoriler";
+    public const string SeeAll = "Tümü";
+    public const string CategoryCountFormat = "{0}/{1}";
+    public const string FeaturedHeader = "Öne çıkan alınacaklar";
+    public const string FeaturedEmpty = "Alınacak ürün kalmadı. Tebrikler!";
+    public const string ItemDaysLeftFormat = "{0} gün kaldı";
+    public const string ItemDueToday = "Bugün";
+    public const string ItemOverdue = "Gecikti";
+    public const string UrgentBadge = "Acil";
+
     // Listeler
     public const string ToBuyTabFormat = "Alınacaklar ({0})";
     public const string BoughtTabFormat = "Alınanlar ({0})";

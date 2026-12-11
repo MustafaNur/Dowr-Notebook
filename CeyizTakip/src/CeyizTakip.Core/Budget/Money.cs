@@ -10,6 +10,10 @@ public static class Money
     /// <summary>Ekranda gösterim: 1250 → "₺1.250,00".</summary>
     public static string Format(decimal amount) => amount.ToString("C2", Turkish);
 
+    /// <summary>Özet kartlarında kısa gösterim, kuruşsuz: 86450.75 → "₺86.451".</summary>
+    public static string FormatWhole(decimal amount) =>
+        decimal.Round(amount, 0, MidpointRounding.AwayFromZero).ToString("C0", Turkish);
+
     /// <summary>Düzenleme kutusunda gösterim: 1250.5 → "1.250,50" (sembolsüz).</summary>
     public static string FormatPlain(decimal amount) => amount.ToString("N2", Turkish);
 

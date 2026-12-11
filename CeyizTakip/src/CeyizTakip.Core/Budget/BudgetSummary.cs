@@ -19,3 +19,13 @@ public sealed record CategoryTotal(Guid? CategoryId, decimal Spent, decimal Plan
 
 /// <summary>Ana sayfada öne çıkan alınacak ürün. <see cref="IsUrgent"/> = vurgulanmalı.</summary>
 public sealed record FeaturedItem(Models.Item Item, bool IsUrgent);
+
+/// <summary>Çeyizin tamamlanma durumu: alınan ürün sayısı / toplam ürün sayısı.</summary>
+public sealed record Completion(int Bought, int Total)
+{
+    /// <summary>Yüzde (0–100, aşağı yuvarlanır). Hiç ürün yoksa 0.</summary>
+    public int Percent => Total == 0 ? 0 : Bought * 100 / Total;
+}
+
+/// <summary>Bir kategorideki alınan / toplam ürün sayısı.</summary>
+public sealed record CategoryProgress(Guid? CategoryId, int Bought, int Total);

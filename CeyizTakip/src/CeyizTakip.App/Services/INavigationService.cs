@@ -8,6 +8,9 @@ public interface INavigationService
     Task GoToSetupAsync();
     Task GoToMainAsync();
 
+    /// <summary>Alt menüde "Listeler" sekmesine geçer.</summary>
+    Task GoToListsAsync();
+
     /// <summary>Ürün detayını açar. id boşsa yeni ürün.</summary>
     Task GoToItemAsync(Guid? id);
 

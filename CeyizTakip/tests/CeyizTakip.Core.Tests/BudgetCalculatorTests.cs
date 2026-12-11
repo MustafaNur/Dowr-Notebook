@@ -205,4 +205,56 @@ public class BudgetCalculatorTests
         var items = Enumerable.Range(0, 10).Select(i => NewItem(name: $"Ürün {i}"));
         Assert.Equal(3, BudgetCalculator.FeaturedToBuy(items, null, Today, maxCount: 3).Count);
     }
+
+    // --- Tamamlanma ---
+
+    [Fact]
+    public void CompletionOf_CountsBoughtItems_IgnoringDeletedAndQuantity()
+    {
+        var items = new[]
+        {
+            NewItem(ItemStatus.Bought, qty: 5),
+            NewItem(ItemStatus.Bought),
+            NewItem(ItemStatus.ToBuy),
+            NewItem(ItemStatus.ToBuy),
+            NewItem(ItemStatus.ToBuy),
+            NewItem(ItemStatus.ToBuy),
+            NewItem(ItemStatus.Bought, deleted: true)
+        };
+        var result = BudgetCalculator.CompletionOf(items);
+
+        Assert.Equal(2, result.Bought);
+        Assert.Equal(6, result.Total);
+        Assert.Equal(33, result.Percent);   // 33,3 → aşağı yuvarlanır
+    }
+
+    [Fact]
+    public void CompletionOf_EmptyList_IsZeroPercent()
+        => Assert.Equal(0, BudgetCalculator.CompletionOf([]).Percent);
+
+    [Fact]
+    public void CompletionOf_AllBought_IsHundredPercent()
+        => Assert.Equal(100, BudgetCalculator.CompletionOf([NewItem(ItemStatus.Bought)]).Percent);
+
+    [Fact]
+    public void ProgressByCategory_GroupsAndOrdersByItemCount()
+    {
+        var kitchen = Guid.NewGuid();
+        var bedroom = Guid.NewGuid();
+        var items = new[]
+        {
+            NewItem(ItemStatus.Bought, categoryId: bedroom),
+            NewItem(ItemStatus.Bought, categoryId: kitchen),
+            NewItem(ItemStatus.ToBuy, categoryId: kitchen),
+            NewItem(ItemStatus.ToBuy, categoryId: kitchen),
+            NewItem(ItemStatus.ToBuy, categoryId: kitchen, deleted: true),
+            NewItem(ItemStatus.ToBuy)   // kategorisiz
+        };
+        var result = BudgetCalculator.ProgressByCategory(items);
+
+        Assert.Equal(3, result.Count);
+        Assert.Equal(new CategoryProgress(kitchen, 1, 3), result[0]);
+        Assert.Contains(new CategoryProgress(bedroom, 1, 1), result);
+        Assert.Contains(new CategoryProgress(null, 0, 1), result);
+    }
 }

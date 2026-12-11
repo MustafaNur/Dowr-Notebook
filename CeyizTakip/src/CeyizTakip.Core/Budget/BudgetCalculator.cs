@@ -84,6 +84,21 @@ public static class BudgetCalculator
             .OrderByDescending(c => c.Total)
             .ToList();
 
+    /// <summary>Tamamlanma: alınan ürün sayısı / toplam (silinmişler hariç; adet değil ürün sayılır).</summary>
+    public static Completion CompletionOf(IEnumerable<Item> items)
+    {
+        var list = Active(items).ToList();
+        return new Completion(list.Count(i => i.Status == ItemStatus.Bought), list.Count);
+    }
+
+    /// <summary>Kategori bazında alınan / toplam ürün sayısı. Sıra: kategorideki ürün sayısı çoktan aza.</summary>
+    public static IReadOnlyList<CategoryProgress> ProgressByCategory(IEnumerable<Item> items)
+        => Active(items)
+            .GroupBy(i => i.CategoryId)
+            .Select(g => new CategoryProgress(g.Key, g.Count(i => i.Status == ItemStatus.Bought), g.Count()))
+            .OrderByDescending(c => c.Total)
+            .ToList();
+
     /// <summary>
     /// Öne çıkan alınacaklar: önce tarihi (NeededBy) yakın olanlar, sonra yüksek öncelikliler.
     /// Düğüne 30 günden az kaldıysa yüksek öncelikli ürünler <see cref="FeaturedItem.IsUrgent"/> olur ve en üste çıkar.
